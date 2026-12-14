@@ -1,0 +1,21 @@
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..');
+(async()=>{
+  const m=await import(path.join(root,'scripts/osm-import.mjs'));
+  const rec=m.toRecord({type:'node',id:1,lat:22.62,lon:120.31,tags:{name:'測試餐廳',amenity:'restaurant',opening_hours:'Mo-Su 11:00-20:00',phone:'07-1234567','addr:city':'高雄市','addr:street':'中正路','addr:housenumber':'1號'}});
+  assert(rec&&rec.osmId==='node/1'&&rec.status==='needs_review'&&rec.needsReview===true,'record shape');
+  assert(rec.address.includes('高雄市')&&rec.openingHours&&rec.phone,'fields');
+  assert(m.toRecord({type:'node',id:2,lat:22.6,lon:120.3,tags:{}})==null,'unnamed dropped');
+  const dup=m.toRecord({type:'node',id:1,lat:22.62,lon:120.31,tags:{name:'測試餐廳',amenity:'restaurant',phone:'07-9999999'}});
+  const near=m.toRecord({type:'node',id:3,lat:22.6201,lon:120.3101,tags:{name:'測試餐廳',amenity:'cafe'}});
+  const fresh=m.toRecord({type:'node',id:4,lat:22.65,lon:120.35,tags:{name:'新店',amenity:'cafe'}});
+  const {fresh:f,updates:u}=m.dedupe([dup,near,fresh],[rec]);
+  assert(f.length===1&&f[0].name==='新店','dedupe by osmId and name+distance');
+  assert(u.length===1&&u[0].phone==='07-9999999'&&!('photos' in u[0]),'update only safe fields');
+  const wf=fs.readFileSync(path.join(root,'.github/workflows/osm-import.yml'),'utf8');
+  assert(wf.includes('cron:')&&wf.includes('osm-import.mjs'),'workflow schedule');
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert(html.includes('admin-subtab-osm-import'),'admin osm import tab');
+  assert(html.includes('window.approveOsmImport')&&html.includes('data/osm-pending.json'),'review UI wired');
+  console.log('osm_import: ok');
+})().catch(e=>{console.error(e);process.exit(1);});
