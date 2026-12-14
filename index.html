@@ -1694,6 +1694,7 @@
                         <div id="detail-hours" class="mt-2 space-y-1 text-xs text-gray-500 leading-relaxed"></div>
                     </details>
                     <a id="detail-google-maps-primary" href="#" target="_blank" rel="noopener noreferrer" class="mt-3 w-full text-center bg-emerald-600 text-white py-2.5 rounded-xl font-black hover:bg-emerald-700 transition flex items-center justify-center gap-2 text-sm"><span aria-hidden="true">G</span> 在 Google Maps 查看</a>
+                    <a id="detail-google-nav-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="用 Google Maps 導航到這家餐廳（開啟新分頁）" class="mt-2 w-full text-center bg-blue-600 text-white py-2.5 rounded-xl font-black hover:bg-blue-700 transition flex items-center justify-center gap-2 text-sm"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i> 用 Google Maps 導航</a>
                 </div>
 
                 <section id="detail-opening-section" class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-2xs" aria-labelledby="detail-opening-title">
@@ -9338,6 +9339,11 @@
                 googleMapsBtn.href = mapsHref;
                 const primaryMapsBtn = document.getElementById('detail-google-maps-primary');
                 if (primaryMapsBtn) primaryMapsBtn.href = mapsHref;
+                const googleNavBtn = document.getElementById('detail-google-nav-btn');
+                if (googleNavBtn) {
+                    googleNavBtn.href = window.JiaLocation?.directionsUrl({ ...data, ...detailPlace, location: detailPlace?.location || data.location, lat: detailPlace?.lat ?? data.lat, lng: detailPlace?.lng ?? data.lng, address: detailPlace?.address || data.address }) || `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query || data.name || '餐廳')}`;
+                    googleNavBtn.setAttribute('aria-label', `用 Google Maps 導航到 ${data.name || '這家餐廳'}（開啟新分頁）`);
+                }
                 const imageSearchBtn = document.getElementById('detail-google-images-btn');
                 if (imageSearchBtn) imageSearchBtn.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
                 const foodReviewsBtn = document.getElementById('detail-food-reviews-btn');
