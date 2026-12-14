@@ -44,6 +44,7 @@ const APP_SHELL = [
   './src/services/jiaLionAssistant.js?v=135',
   './src/services/foodieEnhancements.js?v=145',
   './src/services/jiaLocationService.js?v=149',
+  './src/services/polishEnhancements.js?v=1',
   './src/utils/supportCard.js?v=143',
   './src/core/uiShell.js?v=143',
   './src/config/appVersion.js?v=153',
