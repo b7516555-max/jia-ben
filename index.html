@@ -3017,6 +3017,7 @@
                                     <button onclick="window.switchAdminSubTab('members')" id="admin-subtab-members" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 transition"><i class="fa-solid fa-key mr-1"></i>成員密碼 (<span id="admin-members-count">0</span>)</button>
                                     <button onclick="window.switchAdminSubTab('pending-groups')" id="admin-subtab-pending-groups" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 transition"><i class="fa-solid fa-layer-group mr-1"></i>待審核群組 (<span id="admin-pending-groups-count">0</span>)</button>
                                     <button onclick="window.switchAdminSubTab('claims')" id="admin-subtab-claims" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 transition"><i class="fa-solid fa-store mr-1"></i>店家認領 (<span id="admin-claims-count">0</span>)</button>
+                                    <button onclick="window.switchAdminSubTab('osm-import')" id="admin-subtab-osm-import" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 transition"><i class="fa-solid fa-map-location-dot mr-1"></i>OSM 待審核 (<span id="admin-osm-import-count">0</span>)</button>
                                 </div>
                             </div>
 
@@ -3077,6 +3078,10 @@
                             <div id="admin-data-list-claims" class="hidden space-y-2.5 max-h-96 overflow-y-auto pr-1">
                                 <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 mb-3 text-xs text-emerald-800"><p class="font-bold"><i class="fa-solid fa-shield-heart mr-1"></i>免費店家認證審核</p><p class="text-[11px] mt-1">僅核准店家身分與公告資料，不涉及任何付款或收費。</p></div>
                                 <div id="admin-claims-container" class="space-y-2"></div>
+                            </div>
+                            <div id="admin-data-list-osm-import" class="hidden space-y-2.5 max-h-96 overflow-y-auto pr-1">
+                                <div class="bg-sky-50 p-3 rounded-2xl border border-sky-200 mb-3 text-xs text-sky-800"><p class="font-bold">OSM 每週定時匯入待審核</p><p class="text-[11px] mt-1">資料來源 OpenStreetMap（ODbL），核准後寫入正式店家庫上架；退回僅在此裝置隱藏。</p></div>
+                                <div id="admin-osm-import-container" class="space-y-2"></div>
                             </div>
                         </div>
 
@@ -12172,7 +12177,8 @@
 
         // 🌟 Admin Subtabs 切換 (口袋店家 / 社群補充審核 / 正式店家庫 / 動態評價 / 成員密碼 / 待審核群組)
         window.switchAdminSubTab = function(tabName) {
-            const tabs = ['restaurants', 'contributions', 'places', 'feed', 'members', 'pending-groups', 'claims'];
+            const tabs = ['restaurants', 'contributions', 'places', 'feed', 'members', 'pending-groups', 'claims', 'osm-import'];
+            if (tabName === 'osm-import') window.renderOsmImportReview?.();
             tabs.forEach(t => {
                 const btn = document.getElementById(`admin-subtab-${t === 'restaurants' ? 'res' : t}`);
                 const list = document.getElementById(`admin-data-list-${t}`);
@@ -12187,6 +12193,53 @@
                     list.classList.toggle('hidden', t !== tabName);
                 }
             });
+        };
+
+        // 🌟 OSM 定時匯入待審核（data/osm-pending.json，GitHub Actions 每週更新）
+        window.renderOsmImportReview = async function() {
+            const box = document.getElementById('admin-osm-import-container');
+            if (!box) return;
+            box.innerHTML = '<div class="text-center text-gray-400 py-6 text-xs">載入待審核清單中…</div>';
+            try {
+                const res = await fetch('data/osm-pending.json', { cache: 'no-cache' });
+                const data = res.ok ? await res.json() : { places: [] };
+                const rejected = JSON.parse(localStorage.getItem('jia-osm-rejected') || '[]');
+                const approved = new Set((window.jiaPlacesData || []).map(p => p.sourceIds?.osm).filter(Boolean));
+                window._osmPending = (data.places || []).filter(p => !rejected.includes(p.osmId) && !approved.has(p.osmId));
+                const countEl = document.getElementById('admin-osm-import-count');
+                if (countEl) countEl.textContent = window._osmPending.length;
+                box.innerHTML = window._osmPending.length ? window._osmPending.map((p, i) => `
+                    <div class="bg-white p-3.5 rounded-2xl border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1"><span class="text-xs font-black text-gray-900">${window.escapeHtml(p.name)}</span>
+                        <p class="text-[11px] text-gray-500 mt-1">${window.escapeHtml([p.address, p.openingHours, p.phone].filter(Boolean).join(' · ') || '無地址/營業時間')}</p></div>
+                        <div class="flex gap-2 flex-none">
+                            <button onclick="window.approveOsmImport(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-white" aria-label="核准上架 ${window.escapeHtml(p.name)}">核准上架</button>
+                            <button onclick="window.rejectOsmImport(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600" aria-label="退回 ${window.escapeHtml(p.name)}">退回</button>
+                        </div></div>`).join('')
+                    : '<div class="text-center text-gray-400 py-6 text-xs">目前沒有待審核的 OSM 店家。</div>';
+            } catch (e) { box.innerHTML = '<div class="text-center text-red-400 py-6 text-xs">待審核清單載入失敗，請稍後再試。</div>'; }
+        };
+        window.approveOsmImport = async function(i) {
+            const p = (window._osmPending || [])[i]; if (!p) return;
+            const id = 'jia_osm_' + p.osmId.replace('/', '_');
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'jiaPlaces', id), {
+                jiaPlaceId: id, name: p.name, normalizedName: p.normalizedName || '', address: p.address || '',
+                city: '', district: '', country: '', location: p.location, categories: p.categories || [],
+                phone: p.phone || '', website: p.website || '', openingHours: p.openingHours || '',
+                source: 'overpass', sourceIds: { google: '', osm: p.osmId, foursquare: '', here: '', geoapify: '' },
+                legacyGooglePlaceId: '', status: 'approved', needsReview: false, photos: [],
+                mapLink: p.mapLink || '', reviewCount: 0, favoriteCount: 0,
+                createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+            }, { merge: true });
+            window.showCustomMsg?.(`✅ 已核准上架：${p.name}`);
+            window.renderOsmImportReview();
+        };
+        window.rejectOsmImport = function(i) {
+            const p = (window._osmPending || [])[i]; if (!p) return;
+            const rejected = JSON.parse(localStorage.getItem('jia-osm-rejected') || '[]');
+            rejected.push(p.osmId);
+            localStorage.setItem('jia-osm-rejected', JSON.stringify(rejected));
+            window.renderOsmImportReview();
         };
 
         // 🌟 渲染後台資料列表（包含 Phase 3 審核中心與完整度監控）
