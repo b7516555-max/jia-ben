@@ -16,7 +16,11 @@ service cloud.firestore {
     function isAdmin() {
       return isSignedIn() && (
         request.auth.token.admin == true ||
-        request.auth.token.role == 'admin'
+        request.auth.token.role == 'admin' ||
+        (
+          request.auth.token.email_verified == true &&
+          request.auth.token.email == 'b7516555@gmail.com'
+        )
       );
     }
 
@@ -79,6 +83,17 @@ service cloud.firestore {
             && !('community_verified' in request.resource.data);
 
           // Update & Delete: Admin only (prevents self-approval & reviewer spoofing)
+          allow update, delete: if isAdmin();
+        }
+
+        // --- FREE RESTAURANT CLAIMS (restaurantClaims) ---
+        // A signed-in or anonymous Firebase Auth user may submit a claim;
+        // only an admin may review it. The app's claim listener needs read access.
+        match /restaurantClaims/{claimId} {
+          allow read: if isSignedIn();
+          allow create: if isSignedIn()
+            && request.resource.data.applicantUid == request.auth.uid
+            && request.resource.data.status == 'pending';
           allow update, delete: if isAdmin();
         }
 

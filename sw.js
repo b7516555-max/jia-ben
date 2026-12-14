@@ -1,9 +1,12 @@
-const CACHE_NAME = 'together-eat-shell-v108';
+// Keep this value synchronized with src/config/appVersion.js when releasing a new version.
+const CACHE_NAME = 'together-eat-shell-v153';
 const APP_SHELL = [
   './', 
   './index.html', 
   './osm-adapter.js?v=5',
-  './src/utils/imageSafety.js?v=2',
+  './src/utils/imageSafety.js?v=137',
+  './src/styles/design-tokens.css?v=145',
+  './src/utils/publicPrivacy.js?v=143',
   './src/utils/placeMatch.js?v=2',
   './src/utils/taiwanAddressNormalizer.js?v=60',
   './src/utils/taiwanPhoneNormalizer.js?v=60',
@@ -36,7 +39,18 @@ const APP_SHELL = [
   './src/services/placeIntelligence.js?v=60',
   './src/services/smartSearch.js?v=2',
   './src/services/smartWheel.js?v=2',
-  './src/components/restaurantCard.js?v=2',
+  './src/components/restaurantCard.js?v=137',
+  './src/services/interactiveMap.js?v=137',
+  './src/services/jiaLionAssistant.js?v=135',
+  './src/services/foodieEnhancements.js?v=145',
+  './src/services/jiaLocationService.js?v=149',
+  './src/utils/supportCard.js?v=143',
+  './src/core/uiShell.js?v=143',
+  './src/config/appVersion.js?v=153',
+  './src/config/localPlaceEnrichment.js?v=126',
+  './src/config/authConfig.js?v=143',
+  './src/config/releaseNotes.js?v=153',
+  './src/services/freeImageSearch.js?v=1',
   './assets/place-placeholder.svg',
   './assets/food/lu_rou_fan.jpg',
   './assets/food/ramen.jpg',
@@ -67,6 +81,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  const requestUrl = new URL(event.request.url);
+  const isOAuthCallback = event.request.mode === 'navigate' && ['code', 'state', 'liff.state'].some(key => requestUrl.searchParams.has(key));
+  if (isOAuthCallback) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
   
   // 對於 HTML 導覽請求使用 Network-first 策略，確保隨時取得最新網頁
   if (event.request.mode === 'navigate' || (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html'))) {
