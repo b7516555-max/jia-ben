@@ -9733,6 +9733,16 @@
                 `);
             }
 
+            // 🍜 OSM 豐富資訊：菜系/設施/付款/介紹
+            if (rawPlace.cuisine?.length) rows.push(`<p class="flex items-start gap-2"><i class="fa-solid fa-bowl-food text-orange-500 w-4 text-center mt-0.5 shrink-0"></i><span class="text-gray-700 break-words flex-1">菜系：${window.escapeHtml(rawPlace.cuisine.join('、'))}</span></p>`);
+            const amenLabels={wheelchair:'無障礙',outdoorSeating:'戶外座位',takeaway:'外帶',delivery:'外送',wifi:'Wi-Fi',airConditioning:'冷氣'};
+            const amen=Object.entries(rawPlace.amenities||{}).filter(([,v])=>v===true||v==='yes'||v==='limited').map(([k])=>amenLabels[k]).filter(Boolean);
+            if (amen.length) rows.push(`<p class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 w-4 text-center mt-0.5 shrink-0"></i><span class="text-gray-700 break-words flex-1">${window.escapeHtml(amen.join(' · '))}</span></p>`);
+            if (rawPlace.payment?.length) rows.push(`<p class="flex items-start gap-2"><i class="fa-solid fa-credit-card text-blue-500 w-4 text-center mt-0.5 shrink-0"></i><span class="text-gray-700 break-words flex-1">付款：${window.escapeHtml(rawPlace.payment.join('、'))}</span></p>`);
+            if (rawPlace.description) rows.push(`<p class="text-gray-600 text-xs leading-relaxed">${window.escapeHtml(rawPlace.description)}</p>`);
+            if (rawPlace.photos?.[0]?.isPlaceholder) rows.push(`<p class="text-[10px] text-gray-400">照片為分類示意圖，非店家實拍</p>`);
+            else if (rawPlace.photos?.[0]?.source) rows.push(`<p class="text-[10px] text-gray-400">照片來源：${window.escapeHtml(rawPlace.photos[0].source)}${rawPlace.photos[0].license?'（'+window.escapeHtml(rawPlace.photos[0].license)+'）':''}</p>`);
+
             // 🌟 外部平台評價與食記專區 (Phase 5.2 Review & Discovery Resolver)
             const extReviews = pNorm.externalReviews || {};
             const extCards = [];
@@ -12215,8 +12225,11 @@
                 if (countEl) countEl.textContent = window._osmPending.length;
                 box.innerHTML = window._osmPending.length ? window._osmPending.map((p, i) => `
                     <div class="bg-white p-3.5 rounded-2xl border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <img src="${window.escapeHtml(p.photos?.[0]?.url||'assets/place-placeholder.svg')}" alt="${p.photos?.[0]?.isPlaceholder?'分類示意圖（非店家實拍）':window.escapeHtml(p.name)}" class="w-16 h-16 rounded-xl object-cover flex-none" loading="lazy">
                         <div class="min-w-0 flex-1"><span class="text-xs font-black text-gray-900">${window.escapeHtml(p.name)}</span>
-                        <p class="text-[11px] text-gray-500 mt-1">${window.escapeHtml([p.address, p.openingHours, p.phone].filter(Boolean).join(' · ') || '無地址/營業時間')}</p></div>
+                        <span class="ml-1 text-[10px] font-black px-1.5 py-0.5 rounded-full ${(p.completeness?.score||0)>=60?'bg-emerald-100 text-emerald-700':(p.completeness?.score||0)>=40?'bg-amber-100 text-amber-700':'bg-gray-100 text-gray-500'}">完整度 ${p.completeness?.score||0}%</span>
+                        <p class="text-[11px] text-gray-500 mt-1">${window.escapeHtml([p.address, p.openingHours, p.phone, (p.cuisine||[]).join('/')].filter(Boolean).join(' · ') || '無地址/營業時間')}</p>
+                        <p class="text-[10px] text-gray-400 mt-0.5">缺：${window.escapeHtml((p.completeness?.missing||[]).join('、')||'無')}${p.photos?.[0]?.isPlaceholder?' · 照片為分類示意圖':''}</p></div>
                         <div class="flex gap-2 flex-none">
                             <button onclick="window.approveOsmImport(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-white" aria-label="核准上架 ${window.escapeHtml(p.name)}">核准上架</button>
                             <button onclick="window.rejectOsmImport(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600" aria-label="退回 ${window.escapeHtml(p.name)}">退回</button>
@@ -12231,8 +12244,11 @@
                 jiaPlaceId: id, name: p.name, normalizedName: p.normalizedName || '', address: p.address || '',
                 city: '', district: '', country: '', location: p.location, categories: p.categories || [],
                 phone: p.phone || '', website: p.website || '', openingHours: p.openingHours || '',
+                cuisine: p.cuisine || [], brand: p.brand || '', description: p.description || '',
+                amenities: p.amenities || {}, payment: p.payment || [], officialSocial: p.social || {},
+                menuUrl: p.menuUrl || '', completeness: p.completeness || null,
                 source: 'overpass', sourceIds: { google: '', osm: p.osmId, foursquare: '', here: '', geoapify: '' },
-                legacyGooglePlaceId: '', status: 'approved', needsReview: false, photos: [],
+                legacyGooglePlaceId: '', status: 'approved', needsReview: false, photos: p.photos || [],
                 mapLink: p.mapLink || '', reviewCount: 0, favoriteCount: 0,
                 createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
             }, { merge: true });
