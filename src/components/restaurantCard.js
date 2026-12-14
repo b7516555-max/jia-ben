@@ -210,7 +210,8 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 ${distBadgeHtml}
                 ${placeholderBadgeHtml}
-                <div class="absolute top-2.5 right-2.5 z-10 flex flex-col items-end gap-1">${verifiedBadgeHtml}${foodTruckBadgeHtml}</div>
+                <button type="button" aria-pressed="${vm.wantToEat}" aria-label="${vm.wantToEat ? '取消收藏' : '收藏'} ${escapeHtml(vm.name)}" onclick="event.stopPropagation(); window.toggleUserPlaceState ? window.toggleUserPlaceState('${vm.id}', 'wantToEat', '${vm.safeName}') : null;" class="absolute top-2.5 right-2.5 z-20 w-9 h-9 rounded-full ${vm.wantToEat ? 'bg-rose-500 text-white' : 'bg-white/92 text-gray-600'} shadow-md flex items-center justify-center text-sm transition active:scale-90" title="${vm.wantToEat ? '取消收藏' : '收藏到口袋名單'}"><i class="fa-${vm.wantToEat ? 'solid' : 'regular'} fa-heart"></i></button>
+                <div class="absolute top-12 right-2.5 z-10 flex flex-col items-end gap-1">${verifiedBadgeHtml}${foodTruckBadgeHtml}</div>
             <div class="absolute bottom-2 left-3 right-3 flex items-end justify-between gap-1 z-10">
                     <h3 title="${escapeHtml(vm.name)}" class="text-sm sm:text-base font-black text-white drop-shadow-md line-clamp-2 leading-snug tracking-tight">${escapeHtml(vm.name)}</h3>
                 </div>
@@ -249,7 +250,7 @@
                         <button type="button" onclick="window.toggleUserPlaceState ? window.toggleUserPlaceState('${vm.id}', 'ate', '${vm.safeName}') : null;" class="h-7 px-2 rounded-lg bg-gray-50 hover:bg-emerald-50 text-gray-500 hover:text-emerald-600 border border-gray-200 text-[10px] font-bold flex items-center gap-1 transition shadow-2xs" title="標記我吃過這家">
                             <i class="fa-solid fa-circle-check text-[10px]"></i><span>吃過</span>
                         </button>
-                        <button type="button" onclick="window.toggleUserPlaceState ? window.toggleUserPlaceState('${vm.id}', 'wantToEat', '${vm.safeName}') : (window.openAddModal ? window.openAddModal({ name: '${vm.safeName}' }) : null);" class="w-7 h-7 rounded-lg ${vm.wantToEat ? 'bg-rose-500 text-white border border-rose-600 hover:bg-rose-600' : 'bg-white text-gray-600 border border-gray-300 hover:bg-rose-50 hover:text-rose-500 hover:border-rose-300'} flex items-center justify-center text-xs transition shadow-2xs" title="想吃 / 存入口袋名單">
+                        <button type="button" onclick="window.toggleUserPlaceState ? window.toggleUserPlaceState('${vm.id}', 'wantToEat', '${vm.safeName}') : (window.openAddModal ? window.openAddModal({ name: '${vm.safeName}' }) : null);" aria-pressed="${vm.wantToEat}" aria-label="${vm.wantToEat ? '取消收藏' : '收藏'} ${escapeHtml(vm.name)}" class="w-7 h-7 rounded-lg ${vm.wantToEat ? 'bg-rose-500 text-white border border-rose-600 hover:bg-rose-600' : 'bg-white text-gray-600 border border-gray-300 hover:bg-rose-50 hover:text-rose-500 hover:border-rose-300'} flex items-center justify-center text-xs transition shadow-2xs" title="想吃 / 存入口袋名單">
                             <i class="fa-${vm.wantToEat ? 'solid' : 'regular'} fa-heart ${vm.wantToEat ? 'text-white' : 'text-gray-600'}"></i>
                         </button>
                     </div>

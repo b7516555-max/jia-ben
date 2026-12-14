@@ -99,7 +99,7 @@
     <script src="./src/services/mapLibreProvider.js?v=1"></script>
     <script src="./src/services/mapRestaurantContract.js?v=1"></script>
     <script src="./src/services/interactiveMap.js?v=137"></script>
-    <script src="./src/components/restaurantCard.js?v=137"></script>
+    <script src="./src/components/restaurantCard.js?v=138"></script>
     <script src="./src/utils/publicPrivacy.js?v=143"></script>
     <script src="./src/config/appVersion.js?v=153"></script>
     <script src="./src/config/localPlaceEnrichment.js?v=126"></script>
@@ -2525,7 +2525,7 @@
                                     <button onclick="window.runQuickSearch('小吃')" class="pill-chip shrink-0 rounded-full border border-orange-100 bg-orange-50/60 hover:bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold text-orange-700 shadow-2xs">🥢 台灣小吃</button>
                                     <button onclick="window.runQuickSearch('甜點')" class="pill-chip shrink-0 rounded-full border border-orange-100 bg-orange-50/60 hover:bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold text-orange-700 shadow-2xs">☕ 咖啡/甜點</button>
                                     <button onclick="window.filterFoodTrucks()" class="pill-chip shrink-0 rounded-full border border-sky-100 bg-sky-50/70 hover:bg-sky-100 px-2.5 py-0.5 text-[10px] font-bold text-sky-700 shadow-2xs">🚚 行動餐車</button>
-                                    <button id="explore-open-now" onclick="window.runQuickSearch('營業中')" class="pill-chip shrink-0 rounded-full border border-emerald-100 bg-emerald-50/70 hover:bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 shadow-2xs">🟢 現在營業中</button>
+                                    <button type="button" id="explore-open-now" aria-pressed="false" onclick="window.toggleExploreOpenNow(this)" class="pill-chip shrink-0 rounded-full border border-emerald-100 bg-emerald-50/70 hover:bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 shadow-2xs">🟢 現在營業中</button>
                                 </div>
                                 <div class="flex items-center gap-1 text-xs text-gray-500 shrink-0">
                                     <span class="font-bold text-[11px]"><i class="fa-solid fa-coins text-amber-500 mr-0.5"></i>預算</span>
@@ -2535,6 +2535,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center justify-end gap-2 flex-wrap"><span data-location-status class="text-sm font-bold text-gray-500">📍 尚未取得定位</span><label for="explore-sort" class="text-sm font-bold text-gray-500">排序</label><select id="explore-sort" class="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-base font-bold text-gray-700"><option value="recommended">✨ 綜合推薦</option><option value="distance">📍 離我最近</option><option value="rating">⭐ 評分最高</option></select><button type="button" onclick="window.requestJiaBenLocation?.()" class="rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5 text-sm font-bold text-orange-700">🎯 重新定位</button><button type="button" onclick="window.openManualLocationPicker?.()" class="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-sm font-bold text-gray-700">📌 手動選位置</button></div>
+                            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1" role="group" aria-label="餐廳分類快速篩選" id="explore-category-chips"></div>
                         </div>
 
                         <section id="explore-discovery-panel" class="space-y-4">
@@ -2923,6 +2924,7 @@
                             </div>
                         </div>
                     </div>
+                    <div class="bg-white px-3.5 sm:px-4 pb-3 flex justify-center"><div class="flex w-full max-w-2xl rounded-2xl bg-gray-100 p-1" role="group" aria-label="口袋名單檢視切換"><button type="button" id="list-mode-all" aria-pressed="true" onclick="window.setJiaListMode('all')" class="flex-1 py-2 rounded-xl text-xs font-black bg-white text-orange-600 shadow-sm transition">全部口袋</button><button type="button" id="list-mode-favorites" aria-pressed="false" onclick="window.setJiaListMode('favorites')" class="flex-1 py-2 rounded-xl text-xs font-black text-gray-500 transition">♥ 我的收藏 <span id="favorites-count"></span></button></div></div>
                     <!-- 🌟 統一卡片容器：Responsive 3～4 Columns -->
                     <div class="flex-1 overflow-y-auto p-4 md:p-6 pb-8 bg-gray-50">
                         <div id="list-container" class="max-w-[1560px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 items-stretch content-start"></div>
@@ -12326,5 +12328,142 @@
     <div class="flex items-center justify-between bg-orange-50 px-4 py-3"><strong class="text-base text-gray-800">🔔 站內通知</strong><button type="button" onclick="document.getElementById('notification-drawer')?.classList.add('hidden')" class="text-sm text-gray-500">關閉</button></div>
     <div id="notification-list" class="max-h-[60vh] overflow-y-auto"><p class="p-4 text-sm text-gray-500">目前沒有新通知。</p></div>
 </aside>
+<script>
+(function(){
+'use strict';
+// 愛食記標竿優化：收藏檢視 / 本週熱門 / 營業中+分類晶片
+window.jiaExploreFilter={category:'全部',openNow:false};
+window.jiaListMode='all';
+var CATS=['全部','小吃','麵食','飯食','鍋物','甜點/飲料','異國料理','其他餐廳'];
+function esc(s){return window.escapeHtml?window.escapeHtml(s):String(s||'');}
+function placeCats(p){return [p.category].concat(p.categories||[]).filter(Boolean).join(' ');}
+function openInfo(p){
+  try{
+    if(window.JiaOpeningHours&&window.JiaOpeningHours.getStatus){
+      var st=window.JiaOpeningHours.getStatus(p);
+      if(st&&(st.isOpen||st.nextOpening))return st;
+    }
+  }catch(e){}
+  if(p.openStatus)return{isOpen:/營業中|即將打烊/.test(p.openStatus)&&!/休息|關閉/.test(p.openStatus),label:p.openStatus,nextOpening:''};
+  return{isOpen:false,label:'',nextOpening:'',unknown:true};
+}
+window.jiaOpenInfo=openInfo;
+function renderChips(){
+  var wrap=document.getElementById('explore-category-chips');if(!wrap)return;
+  wrap.innerHTML=CATS.map(function(c){
+    var on=window.jiaExploreFilter.category===c;
+    return '<button type="button" aria-pressed="'+on+'" data-jia-cat="'+esc(c)+'" class="pill-chip shrink-0 rounded-full border px-3 py-1 text-[11px] font-black shadow-2xs transition '+(on?'bg-orange-500 text-white border-orange-500':'border-orange-100 bg-orange-50/60 hover:bg-orange-100 text-orange-700')+'">'+esc(c)+'</button>';
+  }).join('');
+  wrap.querySelectorAll('[data-jia-cat]').forEach(function(b){b.onclick=function(){window.jiaExploreFilter.category=b.dataset.jiaCat;renderChips();window.applyExploreFilters();};});
+}
+window.toggleExploreOpenNow=function(btn){
+  window.jiaExploreFilter.openNow=!window.jiaExploreFilter.openNow;
+  if(btn){btn.setAttribute('aria-pressed',String(window.jiaExploreFilter.openNow));
+    btn.className='pill-chip shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-bold shadow-2xs transition '+(window.jiaExploreFilter.openNow?'bg-emerald-600 text-white border-emerald-600':'border-emerald-100 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-700');}
+  window.applyExploreFilters();
+};
+window.applyExploreFilters=function(){
+  var f=window.jiaExploreFilter;
+  var places=Array.isArray(window.jiaPlacesData)?window.jiaPlacesData:[];
+  var city=document.getElementById('explore-city')?.value;
+  var results=places.filter(function(p){
+    if(city&&city!=='all'&&p.city&&p.city!==city)return false;
+    if(f.category!=='全部'&&placeCats(p).indexOf(f.category)<0)return false;
+    if(f.openNow&&!openInfo(p).isOpen)return false;
+    return true;
+  });
+  var container=document.getElementById('explore-results-container');
+  var heading=document.getElementById('explore-results-heading');
+  var feedback=document.getElementById('explore-results-feedback');
+  var label=(f.category==='全部'?'全部餐廳':f.category)+(f.openNow?' · 營業中':'');
+  if(heading)heading.textContent=label;
+  if(feedback)feedback.textContent=results.length?('找到 '+results.length+' 間'+(f.openNow?'（依店家營業時間判斷）':'')):'目前沒有符合條件的店家，換個分類或取消營業中試試。';
+  if(container)container.innerHTML=results.length?results.slice(0,24).map(function(p){return window.JiaRestaurantCard?window.JiaRestaurantCard.render(p):'';}).join(''):'<div class="text-center text-gray-500 py-10 col-span-full">換個條件再試試看吧！</div>';
+  container?.scrollIntoView({behavior:'smooth',block:'start'});
+};
+// 收藏檢視（沿用 wantToEat：訪客 localStorage、登入者同步 Firestore userPlaceStates）
+window.setJiaListMode=function(mode){
+  window.jiaListMode=mode;
+  [['list-mode-all','all'],['list-mode-favorites','favorites']].forEach(function(pair){
+    var b=document.getElementById(pair[0]);if(!b)return;var on=mode===pair[1];
+    b.setAttribute('aria-pressed',String(on));
+    b.className='flex-1 py-2 rounded-xl text-xs font-black transition '+(on?'bg-white text-orange-600 shadow-sm':'text-gray-500');
+  });
+  window.renderList();
+};
+function favoritePlaces(){
+  var states=window.userPlaceStates||{};
+  var keys=Object.keys(states).filter(function(k){return states[k]&&states[k].wantToEat;});
+  var places=Array.isArray(window.jiaPlacesData)?window.jiaPlacesData:[];
+  var out=[],seen={};
+  keys.forEach(function(k){
+    var p=places.find(function(x){return x.jiaPlaceId===k||x.name===k;});
+    if(!p){var r=(window.restaurantData||[]).find(function(x){return x.name===k;});if(r)p={name:r.name,city:r.city,category:r.category,coverPhoto:r.photoUrl,address:r.address||''};}
+    if(p&&!seen[p.name]){seen[p.name]=1;out.push(p);}
+  });
+  return out;
+}
+window.jiaFavoritePlaces=favoritePlaces;
+var origRenderList=null;
+function hookRenderList(){
+  if(origRenderList||typeof window.renderList!=='function')return;
+  origRenderList=window.renderList;
+  window.renderList=function(){
+    var count=document.getElementById('favorites-count');
+    var favs=favoritePlaces();
+    if(count)count.textContent=favs.length?'('+favs.length+')':'';
+    if(window.jiaListMode!=='favorites')return origRenderList.apply(this,arguments);
+    var container=document.getElementById('list-container');if(!container)return;
+    container.innerHTML=favs.length?favs.map(function(p){return window.JiaRestaurantCard?window.JiaRestaurantCard.render(p):'';}).join('')
+      :'<div class="text-center text-gray-400 py-16 col-span-full"><div class="text-5xl mb-3 opacity-30">♡</div><p class="text-sm font-bold text-gray-600">還沒有收藏的餐廳</p><p class="text-xs mt-1">在餐廳卡片右上角點愛心，就會收進這裡。</p></div>';
+  };
+}
+// 本週熱門：近7日動態/留言/按讚 + 評分，資料不足以評分排序
+window.renderJiaHotList=function(){
+  var hot=document.getElementById('explore-hot-list');if(!hot)return;
+  var places=Array.isArray(window.jiaPlacesData)?window.jiaPlacesData:[];
+  var feed=Array.isArray(window.feedData)?window.feedData:[];
+  var weekAgo=Date.now()-7*864e5;
+  function ts(item){var t=item.timestamp;return t&&t.seconds?t.seconds*1000:(t?new Date(t).getTime():0);}
+  var scored=places.map(function(p){
+    var id=String(p.jiaPlaceId||p.id||'');
+    var rel=feed.filter(function(i){return i.jiaPlaceId===id||i.restaurantName===p.name;});
+    var weekly=rel.filter(function(i){return ts(i)>=weekAgo;});
+    var likes=rel.reduce(function(s,i){return s+(Array.isArray(i.likes)?i.likes.length:Number(i.helpfulCount||0));},0);
+    var comments=rel.reduce(function(s,i){return s+(Array.isArray(i.comments)?i.comments.length:0);},0);
+    var rating=Number(p.communityStats?.ratingAverage||p.rating||0);
+    var rc=Number(p.communityStats?.ratingCount||0);
+    return{p:p,rating:rating,rc:rc,weekly:weekly.length,score:weekly.length*5+likes*2+comments*3+rating*10+rc*2};
+  }).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;}).slice(0,5);
+  hot.innerHTML=scored.length?scored.map(function(x,i){
+    var p=x.p,info=openInfo(p),want=window.getUserPlaceState?window.getUserPlaceState(p.jiaPlaceId||p.name).wantToEat:false;
+    var photo=p.coverPhoto||(window.getFallbackImage?window.getFallbackImage(p.name):'./assets/place-placeholder.svg');
+    var status=info.isOpen?'<span class="text-emerald-700 font-black">營業中'+(info.closesAt?' · 至 '+esc(info.closesAt):'')+'</span>':(info.nextOpening?'<span class="text-gray-500">休息中 · '+esc(info.nextOpening)+' 開始營業</span>':'');
+    return '<article class="relative bg-white rounded-2xl border border-amber-100 shadow-2xs overflow-hidden min-w-0">'
+      +'<button type="button" class="block w-full text-left" onclick="window.openRestaurantDetailById(\''+(window.escapeForBtn?window.escapeForBtn(p.jiaPlaceId||p.id||''):'')+'\')" aria-label="查看 '+esc(p.name)+' 詳情">'
+      +'<span class="block relative h-24 bg-gray-100"><img src="'+esc(photo)+'" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'./assets/place-placeholder.svg\';"><span class="absolute top-2 left-2 bg-orange-600 text-white rounded-full px-2 py-0.5 text-[10px] font-black">TOP '+(i+1)+'</span></span>'
+      +'<span class="block p-3"><strong class="block text-sm text-gray-800 truncate">'+esc(p.name||'好店')+'</strong>'
+      +'<span class="block text-[11px] text-gray-500 mt-1 truncate">'+(x.rating?'★ '+x.rating.toFixed(1)+(x.rc?' ('+x.rc+')':'')+' · ':'')+esc(p.city||p.category||'美食好店')+(x.weekly?' · 本週 '+x.weekly+' 則動態':'')+'</span>'
+      +(status?'<span class="block text-[11px] mt-1">'+status+'</span>':'')+'</span></button>'
+      +'<button type="button" aria-pressed="'+!!want+'" aria-label="'+(want?'取消收藏 ':'收藏 ')+esc(p.name)+'" onclick="event.stopPropagation();window.toggleUserPlaceState(\''+esc(p.jiaPlaceId||'')+'\',\'wantToEat\',\''+(window.escapeForBtn?window.escapeForBtn(p.name):'')+'\')" class="absolute top-2 right-2 w-8 h-8 rounded-full '+(want?'bg-rose-500 text-white':'bg-white/92 text-gray-600')+' shadow flex items-center justify-center text-xs"><i class="fa-'+(want?'solid':'regular')+' fa-heart"></i></button></article>';
+  }).join(''):'<p class="text-xs text-gray-400 col-span-full">本週熱榜整理中，先去逛逛好店吧！</p>';
+};
+// 收藏切換後同步刷新
+function hookToggle(){
+  if(window.__jiaToggleHooked||typeof window.toggleUserPlaceState!=='function')return;
+  window.__jiaToggleHooked=true;
+  var orig=window.toggleUserPlaceState;
+  window.toggleUserPlaceState=async function(){
+    var r=await orig.apply(this,arguments);
+    try{window.renderJiaHotList();if(window.jiaListMode==='favorites')window.renderList();else{var c=document.getElementById('favorites-count');if(c){var n=favoritePlaces().length;c.textContent=n?'('+n+')':'';}}if(typeof window.renderHomeForYou==='function')window.renderHomeForYou();}catch(e){}
+    return r;
+  };
+}
+function init(){renderChips();hookRenderList();hookToggle();window.renderJiaHotList();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,800);});
+else setTimeout(init,800);
+setInterval(function(){hookRenderList();hookToggle();},3000);
+})();
+</script>
 </body>
 </html>
