@@ -17,7 +17,7 @@ assert.ok(html.includes('detail-breadcrumb-home') && html.includes('detail-bread
 assert.ok(html.includes('detail-explore-more-btn') && html.includes('exploreFromPlace'), 'Detail page provides same-city/category exploration');
 assert.ok(html.includes('document.title = `${data.name}'), 'Detail page updates document.title dynamically');
 assert.ok(html.includes('release-notes-modal" class="hidden fixed inset-0 z-[200]'), 'Release notes modal is a body-level high-z modal');
-assert.ok(appVersion.includes("JIA_BEN_VERSION = 'v159'"), 'App version is v159');
-assert.ok(notes.includes('v159') && sw.includes('together-eat-shell-v159'), 'Release notes and Service Worker are v159');
+assert.ok(appVersion.includes("JIA_BEN_VERSION = 'v160'"), 'App version is v160');
+assert.ok(notes.includes('v160') && sw.includes('together-eat-shell-v160'), 'Release notes and Service Worker are v160');
 console.log('✅ Place deep-link, detail navigation, and breadcrumb contracts passed');
 

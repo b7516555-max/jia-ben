@@ -9,7 +9,7 @@ assert.ok(html.includes('✨ 吃貨情報解鎖'), 'Detail completeness title us
 assert.ok(html.includes('✨ 待解鎖，點此補充'), 'Missing fields use positive contribution copy');
 assert.ok(html.includes('項已解鎖'), 'Completeness score uses unlocked wording');
 assert.ok(!html.includes('缺漏，點此補上'), 'Legacy negative detail copy is removed');
-assert.ok(version.includes("JIA_BEN_VERSION = 'v159'") && notes.includes('v159'), 'v159 is configured');
+assert.ok(version.includes("JIA_BEN_VERSION = 'v160'") && notes.includes('v160'), 'v160 is configured');
 assert.ok(html.includes('jia-manual-location-modal') || html.includes('openManualLocationPicker'), 'Manual location picker is wired');
-console.log('✅ v159 location and maps contract baseline passed');
+console.log('✅ v160 location and maps contract baseline passed');
 
