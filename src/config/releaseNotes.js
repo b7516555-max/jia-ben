@@ -1,6 +1,13 @@
 (function (root) {
     'use strict';
     root.JIA_BEN_RELEASE_NOTES = Object.freeze({
+        v158: {
+            date: '2026-12-17',
+            title: '🔎 結構化資料修復',
+            highlights: [
+                '修復創辦人結構化資料的語法錯誤，讓搜尋引擎與 AI 摘要能正確讀取黃政誥與呷奔的關聯。'
+            ]
+        },
         v157: {
             date: '2026-12-17',
             title: '🧭 首頁版面與定位修復',
