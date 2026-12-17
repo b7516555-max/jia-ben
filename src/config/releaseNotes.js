@@ -1,6 +1,15 @@
 (function (root) {
     'use strict';
     root.JIA_BEN_RELEASE_NOTES = Object.freeze({
+        v154: {
+            date: '2026-12-17',
+            title: '🧋 支持入口上線',
+            highlights: [
+                '創作者介紹頁啟用「支持主揪與伺服器營運」卡片，可透過 Portaly 請主揪喝杯珍奶。',
+                '桌面側邊欄、手機更多功能與首頁底部新增「關於主揪／支持」入口。',
+                '轉輪盤結果下方加上輕量支持連結，不干擾找餐廳體驗。'
+            ]
+        },
         v153: {
             date: '2026-11-27',
             title: '📸 照片上傳更穩定',

@@ -1,5 +1,5 @@
 // Keep this value synchronized with src/config/appVersion.js when releasing a new version.
-const CACHE_NAME = 'together-eat-shell-v153';
+const CACHE_NAME = 'together-eat-shell-v154';
 const APP_SHELL = [
   './', 
   './index.html', 
@@ -47,10 +47,10 @@ const APP_SHELL = [
   './src/services/polishEnhancements.js?v=1',
   './src/utils/supportCard.js?v=143',
   './src/core/uiShell.js?v=143',
-  './src/config/appVersion.js?v=153',
+  './src/config/appVersion.js?v=154',
   './src/config/localPlaceEnrichment.js?v=126',
-  './src/config/authConfig.js?v=143',
-  './src/config/releaseNotes.js?v=153',
+  './src/config/authConfig.js?v=154',
+  './src/config/releaseNotes.js?v=154',
   './src/services/freeImageSearch.js?v=1',
   './assets/place-placeholder.svg',
   './assets/food/lu_rou_fan.jpg',

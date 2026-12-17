@@ -104,10 +104,10 @@
     <script src="./src/services/interactiveMap.js?v=137"></script>
     <script src="./src/components/restaurantCard.js?v=138"></script>
     <script src="./src/utils/publicPrivacy.js?v=143"></script>
-    <script src="./src/config/appVersion.js?v=153"></script>
+    <script src="./src/config/appVersion.js?v=154"></script>
     <script src="./src/config/localPlaceEnrichment.js?v=126"></script>
-    <script src="./src/config/authConfig.js?v=143"></script>
-    <script src="./src/config/releaseNotes.js?v=153"></script>
+    <script src="./src/config/authConfig.js?v=154"></script>
+    <script src="./src/config/releaseNotes.js?v=154"></script>
     <script src="./src/services/freeImageSearch.js?v=1"></script>
     <script src="./src/services/jiaLionAssistant.js?v=135"></script>
     <script src="./src/services/foodieEnhancements.js?v=145"></script>
@@ -2326,6 +2326,7 @@
             <button onclick="window.switchTab('chat')" id="tab-chat" class="tab-btn mobile-secondary-nav flex-1 md:flex-none py-2 md:py-3 flex flex-col items-center gap-1 transition md:w-[84px] md:mx-auto relative"><i class="fa-solid fa-message text-[18px] md:text-[20px] mb-0.5"></i><span>留言板</span></button>
             <button onclick="window.switchTab('list')" id="tab-list" class="tab-btn mobile-secondary-nav flex-1 md:flex-none py-2 md:py-3 flex flex-col items-center gap-1 transition md:w-[84px] md:mx-auto"><i class="fa-solid fa-book-open text-[18px] md:text-[20px] mb-0.5"></i><span>口袋名單</span></button>
             <button onclick="window.toggleMobileMoreMenu(true)" id="tab-more" class="tab-btn hidden flex-1 md:flex-none py-2 md:py-3 flex-col items-center gap-1 transition md:w-[84px] md:mx-auto" aria-label="更多功能"><i class="fa-solid fa-bars text-[18px] mb-0.5"></i><span>更多</span></button>
+            <button onclick="window.switchTab('creator')" id="tab-creator" class="tab-btn hidden md:flex mt-auto py-2 md:py-3 flex-col items-center gap-1 transition md:w-[84px] md:mx-auto" aria-label="關於主揪／支持"><i class="fa-solid fa-mug-hot text-[18px] md:text-[20px] mb-0.5"></i><span class="text-[11px] leading-tight">關於主揪<br>／支持</span></button>
         </nav>
 
         <div id="mobile-more-menu" class="hidden fixed inset-0 z-[80] bg-black/40 md:hidden" onclick="if(event.target === this) window.toggleMobileMoreMenu(false)">
@@ -2336,6 +2337,7 @@
                     <button onclick="window.toggleMobileMoreMenu(false); window.switchTab('history')" class="py-3 rounded-2xl bg-amber-50 text-amber-700 font-bold text-sm"><i class="fa-solid fa-clock-rotate-left mr-1"></i>吃過</button>
                     <button onclick="window.toggleMobileMoreMenu(false); window.switchTab('chat')" class="py-3 rounded-2xl bg-violet-50 text-violet-700 font-bold text-sm"><i class="fa-solid fa-message mr-1"></i>留言板</button>
                     <button onclick="window.toggleMobileMoreMenu(false); window.switchTab('list')" class="py-3 rounded-2xl bg-rose-50 text-rose-700 font-bold text-sm"><i class="fa-solid fa-book-open mr-1"></i>口袋名單</button>
+                    <button onclick="window.toggleMobileMoreMenu(false); window.switchTab('creator')" class="py-3 rounded-2xl bg-orange-50 text-orange-700 font-bold text-sm col-span-2"><i class="fa-solid fa-mug-hot mr-1"></i>關於主揪／支持</button>
                 </div>
             </div>
         </div>
@@ -2437,9 +2439,9 @@
                             <div><p class="text-xs font-black text-orange-500 tracking-widest mb-1">一起把呷奔變更好</p><h3 class="text-xl sm:text-2xl font-black text-gray-800">有口袋名單？來敲碗！</h3><p class="text-sm text-gray-500 mt-1">推薦隱藏好店、回報小 bug，或只是想跟主揪打個招呼都可以。</p></div>
                             <a href="mailto:b7516555@gmail.com?subject=呷奔 Jia-ben 推薦與敲碗" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black px-5 py-3 shadow-lg shadow-orange-200 transition"><i class="fa-solid fa-envelope-open-text"></i>推薦愛店／敲碗</a>
                         </section>
-                        <section id="creator-support-card" hidden class="hidden rounded-[2rem] bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 border border-orange-200 p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <section id="creator-support-card" class="rounded-[2rem] bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 border border-orange-200 p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                             <div><p class="text-xs font-black text-rose-500 tracking-widest mb-1">🧋 小額支持</p><h3 class="text-xl sm:text-2xl font-black text-gray-800">🧋 支持主揪與伺服器營運</h3><p class="text-sm text-gray-600 mt-1">喜歡轉輪盤和揪團嗎？歡迎請主揪喝杯珍奶，讓呷奔跟萊恩繼續跑下去！</p></div>
-                            <a id="creator-support-link" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black px-5 py-3 shadow-lg shadow-rose-200 transition" target="_blank" rel="noopener noreferrer" aria-label="以新分頁開啟第三方支持平台"></a>
+                            <a id="creator-support-link" href="https://portaly.cc/jia-ben" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black px-5 py-3 shadow-lg shadow-rose-200 transition" target="_blank" rel="noopener noreferrer" aria-label="以新分頁開啟第三方支持平台">🧋 請主揪喝杯珍奶</a>
                         </section>
                         <div class="text-center pb-5"><div class="flex items-center justify-center gap-2 flex-wrap"><span id="creator-version" class="admin-secret-version inline-block text-[11px] font-bold tracking-widest text-gray-400 cursor-pointer">版本 v138</span><button type="button" onclick="window.openReleaseNotesModal()" class="text-[11px] font-black text-orange-500 hover:text-orange-600">✨ 改版資訊</button><button type="button" onclick="window.switchTab('privacy')" class="text-[11px] font-black text-gray-400 hover:text-orange-600">隱私權與資料說明</button></div><p class="text-[10px] text-gray-400 mt-2">呷奔 Jia-ben · 今天也要好好吃飯</p></div>
                     </div>
@@ -2615,6 +2617,18 @@
                                 <div class="text-center text-gray-300 py-10 mt-2 col-span-full"><i class="fa-solid fa-mug-hot text-5xl mb-3 opacity-30"></i><p class="text-xs font-medium text-gray-400">正在探索好店...</p></div>
                             </div>
                         </div>
+                        <footer class="text-center pt-2 pb-6">
+                            <div class="flex items-center justify-center gap-2 flex-wrap text-[11px] font-black">
+                                <a href="https://portaly.cc/jia-ben" target="_blank" rel="noopener noreferrer" class="text-rose-500 hover:text-rose-600">🧋 請主揪喝珍奶（Portaly）</a>
+                                <span class="text-gray-300">·</span>
+                                <button type="button" onclick="window.switchTab('creator')" class="text-orange-500 hover:text-orange-600">關於主揪</button>
+                                <span class="text-gray-300">·</span>
+                                <button type="button" onclick="window.openReleaseNotesModal()" class="text-orange-500 hover:text-orange-600">✨ 改版資訊</button>
+                                <span class="text-gray-300">·</span>
+                                <button type="button" onclick="window.switchTab('privacy')" class="text-gray-400 hover:text-orange-600">隱私權與資料說明</button>
+                            </div>
+                            <p class="text-[10px] text-gray-400 mt-2">呷奔 Jia-ben · 今天也要好好吃飯</p>
+                        </footer>
                     </div>
                 </div>
 
@@ -6722,7 +6736,7 @@
                     distKm = window.JiaSmartWheel?.calculateDistanceKm ? window.JiaSmartWheel.calculateDistanceKm(userLoc.lat, userLoc.lng, Number(winner.location.lat), Number(winner.location.lng)) : null;
                 }
                 const cardMarkup = window.JiaRestaurantCard ? window.JiaRestaurantCard.renderWheelWinner(winner, { distanceKm: distKm }) : generateWheelPlaceCardHtml(winner);
-                resultEl.innerHTML = `<div class="flex items-center justify-between mb-1 px-1"><span class="text-[11px] font-extrabold text-orange-600"><i class="fa-solid fa-crown text-amber-500 mr-1"></i>今天就吃「${window.escapeHtml(winner.name)}」</span><span class="text-[10px] text-gray-400">命運推薦</span></div>${cardMarkup}`;
+                resultEl.innerHTML = `<div class="flex items-center justify-between mb-1 px-1"><span class="text-[11px] font-extrabold text-orange-600"><i class="fa-solid fa-crown text-amber-500 mr-1"></i>今天就吃「${window.escapeHtml(winner.name)}」</span><span class="text-[10px] text-gray-400">命運推薦</span></div>${cardMarkup}<p class="text-center mt-2"><a href="https://portaly.cc/jia-ben" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-rose-400 hover:text-rose-500 hover:underline">覺得輪盤超好用？🧋 請主揪喝杯珍奶</a></p>`;
                 resultEl.classList.remove('hidden');
                 requestAnimationFrame(() => resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' }));
                 if (btn) { btn.disabled = false; btn.classList.remove('opacity-60'); btn.innerHTML = '<i class="fa-solid fa-rotate mr-1"></i>再轉一次'; }

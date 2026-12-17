@@ -27,10 +27,12 @@ function makeDocument() {
     };
 }
 
-assert.ok(source.includes("SUPPORT_URL: ''"), 'Support URL defaults to empty');
+assert.ok(source.includes("SUPPORT_URL: 'https://portaly.cc/jia-ben'"), 'Support URL points to Portaly');
 assert.ok(source.includes("SUPPORT_LABEL: '🧋 請主揪喝杯珍奶'"), 'Support label has the requested default');
 assert.ok(uiShell.includes('configureJiaBenSupportCard'), 'Creator route configures the optional support card');
-assert.ok(html.includes('id="creator-support-card" hidden'), 'Support card is hidden by default');
+assert.ok(html.includes('id="creator-support-card" class="rounded-') && html.includes('href="https://portaly.cc/jia-ben"'), 'Support card is visible with Portaly link');
+assert.ok(!html.includes('b7516555.netlify.app'), 'No name-card link anywhere');
+assert.ok(html.includes('關於主揪') && html.includes('覺得輪盤超好用？🧋 請主揪喝杯珍奶') && html.includes('請主揪喝珍奶（Portaly）'), 'Support entries in nav, wheel and explore footer');
 assert.ok(html.includes('id="creator-support-link"') && html.includes('noopener noreferrer'), 'Support link is prepared with safe new-tab attributes');
 assert.ok(html.includes('任何自願性小額支持皆導向外部第三方金流平台') && html.includes('不經手、不蒐集也不儲存任何信用卡或銀行帳戶資料'), 'Privacy page explains third-party payment handling');
 
