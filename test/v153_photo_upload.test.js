@@ -16,7 +16,7 @@ assert.ok(html.includes("status: 'local-fallback'"), 'external upload failure fa
 assert.ok(html.includes('window.ensureFirebaseAuth'), 'photo writes ensure a Firebase credential');
 assert.ok(html.includes('uploadErr?.code || uploadErr?.message'), 'photo failures expose a concrete reason');
 assert.ok(imageSafety.filterSafeImages(['data:image/jpeg;base64,' + 'a'.repeat(100)]).length === 1, 'JPEG data URLs are safe images');
-assert.ok(appVersion.includes("JIA_BEN_VERSION = 'v159'"), 'app version is v159');
-assert.ok(releaseNotes.includes('v159'), 'release notes include v159');
-assert.ok(sw.includes('together-eat-shell-v159') && sw.includes('appVersion.js?v=158') && sw.includes('releaseNotes.js?v=158'), 'Service Worker is v159');
-console.log('✅ v159 compressed photo upload, local fallback, auth, and data URL contracts passed');
+assert.ok(appVersion.includes("JIA_BEN_VERSION = 'v160'"), 'app version is v160');
+assert.ok(releaseNotes.includes('v160'), 'release notes include v160');
+assert.ok(sw.includes('together-eat-shell-v160') && sw.includes('appVersion.js?v=158') && sw.includes('releaseNotes.js?v=158'), 'Service Worker is v160');
+console.log('✅ v160 compressed photo upload, local fallback, auth, and data URL contracts passed');

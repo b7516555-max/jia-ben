@@ -15,8 +15,8 @@ assert.ok(html.includes('signInAnonymously(auth)') && html.includes("'公開吃�
 assert.ok(html.includes('window.jiaPlacesData = [localPlace') && html.includes('window.renderHomeForYou?.()'), 'new restaurant refreshes canonical in-memory list and home view');
 assert.ok(!html.includes("if (!window.isMemberSignedIn()) {\n                window.requireIdentity(() => window.submitForm())"), 'new restaurant submission is not blocked by member identity gate');
 assert.ok(/match \/restaurants\/\{resId\}[^]*allow create: if isSignedIn\(\);/.test(rules), 'Firestore restaurants create requires signed-in or anonymous auth');
-assert.ok(version.includes("JIA_BEN_VERSION = 'v159'"), 'app version is v159');
-assert.ok(notes.includes('v159') && sw.includes('together-eat-shell-v159'), 'release notes and Service Worker are v159');
+assert.ok(version.includes("JIA_BEN_VERSION = 'v160'"), 'app version is v160');
+assert.ok(notes.includes('v160') && sw.includes('together-eat-shell-v160'), 'release notes and Service Worker are v160');
 assert.ok(html.includes("publicCreatorFallback") && html.includes("['公開吃貨圈', '呷奔吃貨團']") && html.includes("allowedCreators = isPublicAddGroup ? [publicCreatorFallback]"), 'public guest creator defaults to 公開吃貨 without empty member option');
 console.log('✅ v151 add-restaurant creator fallback and v150 visitor submit contracts passed');
 

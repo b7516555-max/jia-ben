@@ -158,12 +158,12 @@
     <script src="./src/services/mapLibreProvider.js?v=1"></script>
     <script src="./src/services/mapRestaurantContract.js?v=1"></script>
     <script src="./src/services/interactiveMap.js?v=137"></script>
-    <script src="./src/components/restaurantCard.js?v=159"></script>
+    <script src="./src/components/restaurantCard.js?v=160"></script>
     <script src="./src/utils/publicPrivacy.js?v=143"></script>
-    <script src="./src/config/appVersion.js?v=159"></script>
+    <script src="./src/config/appVersion.js?v=160"></script>
     <script src="./src/config/localPlaceEnrichment.js?v=126"></script>
-    <script src="./src/config/authConfig.js?v=159"></script>
-    <script src="./src/config/releaseNotes.js?v=159"></script>
+    <script src="./src/config/authConfig.js?v=160"></script>
+    <script src="./src/config/releaseNotes.js?v=160"></script>
     <script src="./src/services/freeImageSearch.js?v=1"></script>
     <script src="./src/services/jiaLionAssistant.js?v=135"></script>
     <script src="./src/services/foodieEnhancements.js?v=145"></script>
@@ -2497,7 +2497,7 @@
                             <a href="mailto:b7516555@gmail.com?subject=呷奔 Jia-ben 推薦與敲碗" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black px-5 py-3 shadow-lg shadow-orange-200 transition"><i class="fa-solid fa-envelope-open-text"></i>推薦愛店／敲碗</a>
                         </section>
                         <section id="creator-support-card" class="rounded-[2rem] bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 border border-orange-200 p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                            <div><p class="text-xs font-black text-rose-500 tracking-widest mb-1">🧋 小額支持</p><h3 class="text-xl sm:text-2xl font-black text-gray-800">🧋 支持主揪與伺服器營運</h3><p class="text-sm text-gray-600 mt-1">喜歡轉輪盤和揪團嗎？歡迎請主揪喝杯珍奶，讓呷奔跟萊恩繼續跑下去！</p></div>
+                            <div><p class="text-xs font-black text-rose-500 tracking-widest mb-1">🧋 小額支持</p><h3 class="text-xl sm:text-2xl font-black text-gray-800">🧋 支持主揪與伺服器營運</h3><p class="text-sm text-gray-600 mt-1">喜歡轉輪盤和揪團嗎？歡迎請主揪喝杯珍奶，讓呷奔跟萊恩繼續跑下去！</p><p class="text-sm text-gray-600 mt-2 leading-6">🗺️ 我們也想把 <strong>Google 地圖連動</strong>做得更完整，讓找店、看位置與導航更順手；但 Google Maps API 是付費服務，需要實際的營運資金才能安心開啟。你的每一杯珍奶，都會幫這個功能早一點上線，謝謝你陪呷奔慢慢長大。</p></div>
                             <a id="creator-support-link" href="https://portaly.cc/jia-ben" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black px-5 py-3 shadow-lg shadow-rose-200 transition" target="_blank" rel="noopener noreferrer" aria-label="以新分頁開啟第三方支持平台">🧋 請主揪喝杯珍奶</a>
                         </section>
                         <div class="text-center pb-5"><div class="flex items-center justify-center gap-2 flex-wrap"><span id="creator-version" class="admin-secret-version inline-block text-[11px] font-bold tracking-widest text-gray-400 cursor-pointer">版本 v138</span><button type="button" onclick="window.openReleaseNotesModal()" class="text-[11px] font-black text-orange-500 hover:text-orange-600">✨ 改版資訊</button><button type="button" onclick="window.switchTab('privacy')" class="text-[11px] font-black text-gray-400 hover:text-orange-600">隱私權與資料說明</button></div><p class="text-[10px] text-gray-400 mt-2">呷奔 Jia-ben · 今天也要好好吃飯</p></div>
@@ -2707,6 +2707,7 @@
                         <section id="jia-map-sheet" class="jia-map-panel" data-state="half" aria-label="餐廳地圖清單">
                             <div id="jia-map-sheet-handle" aria-label="拖曳餐廳清單"></div>
                             <h2 class="text-lg font-black text-gray-800 flex items-center gap-2"><i class="fa-solid fa-utensils text-orange-500"></i><span>地圖找餐廳</span><span id="jia-map-result-count" class="text-xs font-bold text-gray-400"></span></h2>
+                            <p class="text-[11px] leading-5 text-gray-500 mt-1">目前先用免費地圖陪大家找店；Google 地圖連動需要付費 API 資金，<a class="font-black text-rose-500 underline" href="https://portaly.cc/jia-ben" target="_blank" rel="noopener noreferrer">贊助一杯珍奶</a>能幫它早一點上線 🧋</p>
                             <div id="jia-map-results" class="jia-map-results" aria-live="polite"></div>
                         </section>
                         <section class="jia-map-canvas-wrap flex-1 relative" aria-label="OpenStreetMap 互動地圖">

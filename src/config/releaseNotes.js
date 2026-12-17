@@ -1,6 +1,14 @@
 (function (root) {
     'use strict';
     root.JIA_BEN_RELEASE_NOTES = Object.freeze({
+        v160: {
+            date: '2026-12-17',
+            title: '🗺️ Google 地圖連動贊助說明',
+            highlights: [
+                '創作者支持卡與地圖頁新增說明：Google 地圖連動需要付費 API 資金，贊助能幫這個功能早一點上線。',
+                '文案放在不干擾找餐廳的位置，連結至 Portaly 小額支持頁。'
+            ]
+        },
         v159: {
             date: '2026-12-17',
             title: '📍 定位不再停留在舊地點',
