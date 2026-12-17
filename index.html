@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>呷奔 Jia-ben｜找餐廳、美食輪盤與聚餐揪團</title>
-    <meta name="description" content="呷奔 Jia-ben 是免費的找餐廳、美食輪盤與聚餐揪團工具，幫你解決今天吃什麼，和朋友一起投票決定下一餐。">
+    <meta name="description" content="呷奔 Jia-ben 是由黃政誥創辦的免費美食探索、美食輪盤與聚餐揪團工具，涵蓋高雄、屏東及台灣各地好店，幫你和朋友一起決定今天吃什麼。">
     <link rel="canonical" href="https://b7516555-max.github.io/jia-ben/">
     <meta property="og:title" content="呷奔 Jia-ben｜找餐廳、美食輪盤與聚餐揪團">
     <meta property="og:description" content="用美食輪盤找好店、發起聚餐揪團，和朋友一起輕鬆決定今天吃什麼。">
@@ -18,22 +18,78 @@
     <meta name="twitter:description" content="免費找餐廳與聚餐揪團工具，和朋友一起投票決定下一餐。">
     <meta name="twitter:image" content="https://b7516555-max.github.io/jia-ben/assets/food/hotpot.jpg">
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "WebApplication",
+      "@id": "https://b7516555-max.github.io/jia-ben/#app",
       "name": "呷奔 Jia-ben",
       "url": "https://b7516555-max.github.io/jia-ben/",
-      "description": "免費找餐廳、美食輪盤與聚餐揪團工具，協助朋友一起決定今天吃什麼。",
-      "applicationCategory": "FoodEstablishmentReservation",
+      "description": "呷奔 Jia-ben 是由黃政誥創辦的免費美食探索、美食輪盤決定與聚餐揪團網頁應用程式，主要涵蓋高雄、屏東及台灣各地好店。",
+      "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Web browser, Android, iOS",
       "inLanguage": "zh-TW",
-      "author": {
-        "@type": "Person",
-        "name": "黃政誥",
-        "email": "b7516555@gmail.com",
-        "url": "https://b7516555-max.github.io/jia-ben/?page=creator"
-      }
+      "founder": {
+        "@id": "https://b7516555-max.github.io/jia-ben/#founder"
+      },
+      "creator": {
+        "@id": "https://b7516555-max.github.io/jia-ben/#founder"
+      },
+      "sameAs": [
+        "https://portaly.cc/jia-ben"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://b7516555-max.github.io/jia-ben/#founder",
+      "name": "黃政誥",
+      "url": "https://b7516555-max.github.io/jia-ben/?page=creator",
+      "sameAs": [
+        "https://portaly.cc/jia-ben",
+        "https://b7516555-max.github.io/cross-strait-news-risk/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://b7516555-max.github.io/jia-ben/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "呷奔 Jia-ben 是誰創辦的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "呷奔 Jia-ben 由黃政誥創辦，是一款免費的美食探索、美食輪盤決定與聚餐揪團網頁應用程式，主要涵蓋高雄、屏東及台灣各地好店。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何用美食輪盤決定今天吃什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在呷奔 Jia-ben 選好地區、分類或口袋名單後轉動美食輪盤，輪盤會從符合條件的餐廳中隨機挑出一間，幫你快速決定下一餐。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼發起朋友聚餐揪團？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在呷奔 Jia-ben 建立聚餐揪團並分享連結，朋友就能加入候選餐廳並一起投票，最後依票數決定聚餐地點。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "呷奔 Jia-ben 需要付費嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "呷奔 Jia-ben 免費開放使用，找餐廳、美食輪盤與聚餐揪團都不收費。若喜歡這個工具，也可以透過 Portaly 支持主揪與伺服器營運。"
+          }
+        }
+      ]
     }
+  ]
+}
     </script>
     
     <!-- 🌟 PWA 應用程式設定 (讓網頁變成真實 App 的關鍵) -->
@@ -102,12 +158,12 @@
     <script src="./src/services/mapLibreProvider.js?v=1"></script>
     <script src="./src/services/mapRestaurantContract.js?v=1"></script>
     <script src="./src/services/interactiveMap.js?v=137"></script>
-    <script src="./src/components/restaurantCard.js?v=138"></script>
+    <script src="./src/components/restaurantCard.js?v=156"></script>
     <script src="./src/utils/publicPrivacy.js?v=143"></script>
-    <script src="./src/config/appVersion.js?v=153"></script>
+    <script src="./src/config/appVersion.js?v=156"></script>
     <script src="./src/config/localPlaceEnrichment.js?v=126"></script>
-    <script src="./src/config/authConfig.js?v=143"></script>
-    <script src="./src/config/releaseNotes.js?v=153"></script>
+    <script src="./src/config/authConfig.js?v=156"></script>
+    <script src="./src/config/releaseNotes.js?v=156"></script>
     <script src="./src/services/freeImageSearch.js?v=1"></script>
     <script src="./src/services/jiaLionAssistant.js?v=135"></script>
     <script src="./src/services/foodieEnhancements.js?v=145"></script>
@@ -2326,6 +2382,7 @@
             <button onclick="window.switchTab('chat')" id="tab-chat" class="tab-btn mobile-secondary-nav flex-1 md:flex-none py-2 md:py-3 flex flex-col items-center gap-1 transition md:w-[84px] md:mx-auto relative"><i class="fa-solid fa-message text-[18px] md:text-[20px] mb-0.5"></i><span>留言板</span></button>
             <button onclick="window.switchTab('list')" id="tab-list" class="tab-btn mobile-secondary-nav flex-1 md:flex-none py-2 md:py-3 flex flex-col items-center gap-1 transition md:w-[84px] md:mx-auto"><i class="fa-solid fa-book-open text-[18px] md:text-[20px] mb-0.5"></i><span>口袋名單</span></button>
             <button onclick="window.toggleMobileMoreMenu(true)" id="tab-more" class="tab-btn hidden flex-1 md:flex-none py-2 md:py-3 flex-col items-center gap-1 transition md:w-[84px] md:mx-auto" aria-label="更多功能"><i class="fa-solid fa-bars text-[18px] mb-0.5"></i><span>更多</span></button>
+            <button onclick="window.switchTab('creator')" id="tab-creator" class="tab-btn hidden md:flex mt-auto py-2 md:py-3 flex-col items-center gap-1 transition md:w-[84px] md:mx-auto" aria-label="關於主揪／支持"><i class="fa-solid fa-mug-hot text-[18px] md:text-[20px] mb-0.5"></i><span class="text-[11px] leading-tight">關於主揪<br>／支持</span></button>
         </nav>
 
         <div id="mobile-more-menu" class="hidden fixed inset-0 z-[80] bg-black/40 md:hidden" onclick="if(event.target === this) window.toggleMobileMoreMenu(false)">
@@ -2336,6 +2393,7 @@
                     <button onclick="window.toggleMobileMoreMenu(false); window.switchTab('history')" class="py-3 rounded-2xl bg-amber-50 text-amber-700 font-bold text-sm"><i class="fa-solid fa-clock-rotate-left mr-1"></i>吃過</button>
                     <button onclick="window.toggleMobileMoreMenu(false); window.switchTab('chat')" class="py-3 rounded-2xl bg-violet-50 text-violet-700 font-bold text-sm"><i class="fa-solid fa-message mr-1"></i>留言板</button>
                     <button onclick="window.toggleMobileMoreMenu(false); window.switchTab('list')" class="py-3 rounded-2xl bg-rose-50 text-rose-700 font-bold text-sm"><i class="fa-solid fa-book-open mr-1"></i>口袋名單</button>
+                    <button onclick="window.toggleMobileMoreMenu(false); window.switchTab('creator')" class="py-3 rounded-2xl bg-orange-50 text-orange-700 font-bold text-sm col-span-2"><i class="fa-solid fa-mug-hot mr-1"></i>關於主揪／支持</button>
                 </div>
             </div>
         </div>
@@ -2437,9 +2495,9 @@
                             <div><p class="text-xs font-black text-orange-500 tracking-widest mb-1">一起把呷奔變更好</p><h3 class="text-xl sm:text-2xl font-black text-gray-800">有口袋名單？來敲碗！</h3><p class="text-sm text-gray-500 mt-1">推薦隱藏好店、回報小 bug，或只是想跟主揪打個招呼都可以。</p></div>
                             <a href="mailto:b7516555@gmail.com?subject=呷奔 Jia-ben 推薦與敲碗" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black px-5 py-3 shadow-lg shadow-orange-200 transition"><i class="fa-solid fa-envelope-open-text"></i>推薦愛店／敲碗</a>
                         </section>
-                        <section id="creator-support-card" hidden class="hidden rounded-[2rem] bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 border border-orange-200 p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <section id="creator-support-card" class="rounded-[2rem] bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 border border-orange-200 p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                             <div><p class="text-xs font-black text-rose-500 tracking-widest mb-1">🧋 小額支持</p><h3 class="text-xl sm:text-2xl font-black text-gray-800">🧋 支持主揪與伺服器營運</h3><p class="text-sm text-gray-600 mt-1">喜歡轉輪盤和揪團嗎？歡迎請主揪喝杯珍奶，讓呷奔跟萊恩繼續跑下去！</p></div>
-                            <a id="creator-support-link" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black px-5 py-3 shadow-lg shadow-rose-200 transition" target="_blank" rel="noopener noreferrer" aria-label="以新分頁開啟第三方支持平台"></a>
+                            <a id="creator-support-link" href="https://portaly.cc/jia-ben" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black px-5 py-3 shadow-lg shadow-rose-200 transition" target="_blank" rel="noopener noreferrer" aria-label="以新分頁開啟第三方支持平台">🧋 請主揪喝杯珍奶</a>
                         </section>
                         <div class="text-center pb-5"><div class="flex items-center justify-center gap-2 flex-wrap"><span id="creator-version" class="admin-secret-version inline-block text-[11px] font-bold tracking-widest text-gray-400 cursor-pointer">版本 v138</span><button type="button" onclick="window.openReleaseNotesModal()" class="text-[11px] font-black text-orange-500 hover:text-orange-600">✨ 改版資訊</button><button type="button" onclick="window.switchTab('privacy')" class="text-[11px] font-black text-gray-400 hover:text-orange-600">隱私權與資料說明</button></div><p class="text-[10px] text-gray-400 mt-2">呷奔 Jia-ben · 今天也要好好吃飯</p></div>
                     </div>
@@ -2615,6 +2673,18 @@
                                 <div class="text-center text-gray-300 py-10 mt-2 col-span-full"><i class="fa-solid fa-mug-hot text-5xl mb-3 opacity-30"></i><p class="text-xs font-medium text-gray-400">正在探索好店...</p></div>
                             </div>
                         </div>
+                        <footer class="text-center pt-2 pb-6">
+                            <div class="flex items-center justify-center gap-2 flex-wrap text-[11px] font-black">
+                                <a href="https://portaly.cc/jia-ben" target="_blank" rel="noopener noreferrer" class="text-rose-500 hover:text-rose-600">🧋 請主揪喝珍奶（Portaly）</a>
+                                <span class="text-gray-300">·</span>
+                                <button type="button" onclick="window.switchTab('creator')" class="text-orange-500 hover:text-orange-600">關於主揪</button>
+                                <span class="text-gray-300">·</span>
+                                <button type="button" onclick="window.openReleaseNotesModal()" class="text-orange-500 hover:text-orange-600">✨ 改版資訊</button>
+                                <span class="text-gray-300">·</span>
+                                <button type="button" onclick="window.switchTab('privacy')" class="text-gray-400 hover:text-orange-600">隱私權與資料說明</button>
+                            </div>
+                            <p class="text-[10px] text-gray-400 mt-2">呷奔 Jia-ben · 今天也要好好吃飯</p>
+                        </footer>
                     </div>
                 </div>
 
@@ -3205,6 +3275,17 @@
                 </div>
 
             </main>
+
+            <!-- 靜態介紹與常見問題：不靠 JavaScript 也能讀到，供搜尋與 AI 摘要引用 -->
+            <section id="about-jia-ben" aria-labelledby="about-jia-ben-title" class="max-w-3xl mx-auto px-5 py-10 text-stone-800">
+                <h2 id="about-jia-ben-title" class="text-xl font-black mb-3">關於呷奔 Jia-ben</h2>
+                <p class="leading-relaxed text-stone-600">呷奔 Jia-ben 是由黃政誥創辦的免費美食探索、美食輪盤決定與聚餐揪團網頁應用程式，主要涵蓋高雄、屏東及台灣各地好店。不知道今天吃什麼時，可以用美食輪盤隨機挑店，或發起聚餐揪團讓朋友一起投票決定。</p>
+                <h3 class="text-lg font-black mt-6 mb-1">常見問題</h3>
+                    <details class="border-t border-stone-200 py-3"><summary class="font-bold cursor-pointer">呷奔 Jia-ben 是誰創辦的？</summary><p class="mt-2 text-stone-600 leading-relaxed">呷奔 Jia-ben 由黃政誥創辦，是一款免費的美食探索、美食輪盤決定與聚餐揪團網頁應用程式，主要涵蓋高雄、屏東及台灣各地好店。</p></details>
+                    <details class="border-t border-stone-200 py-3"><summary class="font-bold cursor-pointer">如何用美食輪盤決定今天吃什麼？</summary><p class="mt-2 text-stone-600 leading-relaxed">在呷奔 Jia-ben 選好地區、分類或口袋名單後轉動美食輪盤，輪盤會從符合條件的餐廳中隨機挑出一間，幫你快速決定下一餐。</p></details>
+                    <details class="border-t border-stone-200 py-3"><summary class="font-bold cursor-pointer">怎麼發起朋友聚餐揪團？</summary><p class="mt-2 text-stone-600 leading-relaxed">在呷奔 Jia-ben 建立聚餐揪團並分享連結，朋友就能加入候選餐廳並一起投票，最後依票數決定聚餐地點。</p></details>
+                    <details class="border-t border-stone-200 py-3"><summary class="font-bold cursor-pointer">呷奔 Jia-ben 需要付費嗎？</summary><p class="mt-2 text-stone-600 leading-relaxed">呷奔 Jia-ben 免費開放使用，找餐廳、美食輪盤與聚餐揪團都不收費。若喜歡這個工具，也可以透過 Portaly 支持主揪與伺服器營運。</p></details>
+            </section>
         </div>
     </div>
 
@@ -6722,7 +6803,7 @@
                     distKm = window.JiaSmartWheel?.calculateDistanceKm ? window.JiaSmartWheel.calculateDistanceKm(userLoc.lat, userLoc.lng, Number(winner.location.lat), Number(winner.location.lng)) : null;
                 }
                 const cardMarkup = window.JiaRestaurantCard ? window.JiaRestaurantCard.renderWheelWinner(winner, { distanceKm: distKm }) : generateWheelPlaceCardHtml(winner);
-                resultEl.innerHTML = `<div class="flex items-center justify-between mb-1 px-1"><span class="text-[11px] font-extrabold text-orange-600"><i class="fa-solid fa-crown text-amber-500 mr-1"></i>今天就吃「${window.escapeHtml(winner.name)}」</span><span class="text-[10px] text-gray-400">命運推薦</span></div>${cardMarkup}`;
+                resultEl.innerHTML = `<div class="flex items-center justify-between mb-1 px-1"><span class="text-[11px] font-extrabold text-orange-600"><i class="fa-solid fa-crown text-amber-500 mr-1"></i>今天就吃「${window.escapeHtml(winner.name)}」</span><span class="text-[10px] text-gray-400">命運推薦</span></div>${cardMarkup}<p class="text-center mt-2"><a href="https://portaly.cc/jia-ben" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-rose-400 hover:text-rose-500 hover:underline">覺得輪盤超好用？🧋 請主揪喝杯珍奶</a></p>`;
                 resultEl.classList.remove('hidden');
                 requestAnimationFrame(() => resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' }));
                 if (btn) { btn.disabled = false; btn.classList.remove('opacity-60'); btn.innerHTML = '<i class="fa-solid fa-rotate mr-1"></i>再轉一次'; }
