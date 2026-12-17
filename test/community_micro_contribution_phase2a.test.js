@@ -119,8 +119,8 @@ function runPhase2ATests() {
     assert.strictEqual(cta.state, 'MISSING');
   });
 
-  // 7. conflict field uses 「回報最新...」
-  runTest(7, 'Conflict field uses 「回報最新...」 wording', () => {
+  // 7. conflict field uses 「回報營業時間」
+  runTest(7, 'Conflict field uses 「回報營業時間」 wording', () => {
     const place = {
       jiaPlaceId: 'custom_conflict_place',
       name: '衝突店家',
@@ -131,7 +131,7 @@ function runPhase2ATests() {
     };
     const cta = JiaCommunityContributionUX.getPrimaryContributionCTA(place);
     assert.strictEqual(cta.field, 'openingHours');
-    assert.strictEqual(cta.label, '回報最新營業時間');
+    assert.strictEqual(cta.label, '回報營業時間');
     assert.strictEqual(cta.state, 'CONFLICT');
   });
 
@@ -146,7 +146,7 @@ function runPhase2ATests() {
     };
     const cta = JiaCommunityContributionUX.getPrimaryContributionCTA(handWine);
     assert.strictEqual(cta.field, 'openingHours');
-    assert.strictEqual(cta.label, '回報最新營業時間');
+    assert.strictEqual(cta.label, '回報營業時間');
     assert.strictEqual(cta.state, 'CONFLICT');
   });
 
