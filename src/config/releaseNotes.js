@@ -1,6 +1,14 @@
 (function (root) {
     'use strict';
     root.JIA_BEN_RELEASE_NOTES = Object.freeze({
+        v155: {
+            date: '2026-12-17',
+            title: '🃏 餐廳卡片遮擋修復',
+            highlights: [
+                '「AI 餐點示意」徽章移至卡片左上角，右上角專留給愛心收藏按鈕並放大點擊熱區。',
+                '「回報營業時間」按鈕改為完整單行顯示並可換行，不再被壓縮裁切。'
+            ]
+        },
         v154: {
             date: '2026-12-17',
             title: '🧋 支持入口上線',

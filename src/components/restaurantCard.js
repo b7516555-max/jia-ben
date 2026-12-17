@@ -166,12 +166,12 @@
 
         // 距離 Badge (浮動於圖片左上)
         const distBadgeHtml = vm.distanceFormatted
-            ? `<div class="absolute top-2.5 left-2.5 bg-black/65 backdrop-blur-md text-white text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full z-10 font-black tracking-wide border border-white/20 shadow-sm flex items-center gap-1"><i class="fa-solid fa-location-arrow text-orange-400"></i><span>${vm.distanceFormatted}</span></div>`
+            ? `<div class="absolute ${vm.isPlaceholder ? 'top-10' : 'top-2.5'} left-2.5 bg-black/65 backdrop-blur-md text-white text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full z-10 font-black tracking-wide border border-white/20 shadow-sm flex items-center gap-1"><i class="fa-solid fa-location-arrow text-orange-400"></i><span>${vm.distanceFormatted}</span></div>`
             : '';
 
         // 參考餐點照片 Badge（清楚但低調標示，避免誤認為店家實拍）
         const placeholderBadgeHtml = vm.isPlaceholder
-            ? `<span class="absolute top-2.5 right-2.5 z-10 bg-black/55 backdrop-blur-xs text-white/90 text-[9px] font-bold px-2 py-0.5 rounded-full border border-white/20 shadow-2xs">${escapeHtml(vm.imageLabel || '參考餐點照片')}</span>`
+            ? `<span class="absolute top-2.5 left-2.5 z-10 bg-black/55 backdrop-blur-xs text-white/90 text-[9px] font-bold px-2 py-0.5 rounded-full border border-white/20 shadow-2xs">${escapeHtml(vm.imageLabel || '參考餐點照片')}</span>`
             : '';
         const verifiedBadgeHtml = vm.isVerified
             ? '<span class="inline-flex items-center gap-1 bg-emerald-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-sm"><i class="fa-solid fa-check"></i>店家認證</span>'
@@ -220,8 +220,8 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 ${distBadgeHtml}
                 ${placeholderBadgeHtml}
-                <button type="button" aria-pressed="${vm.wantToEat}" aria-label="${vm.wantToEat ? '取消收藏' : '收藏'} ${escapeHtml(vm.name)}" onclick="event.stopPropagation(); window.toggleUserPlaceState ? window.toggleUserPlaceState('${vm.id}', 'wantToEat', '${vm.safeName}') : null;" class="absolute top-2.5 right-2.5 z-20 w-9 h-9 rounded-full ${vm.wantToEat ? 'bg-rose-500 text-white' : 'bg-white/92 text-gray-600'} shadow-md flex items-center justify-center text-sm transition active:scale-90" title="${vm.wantToEat ? '取消收藏' : '收藏到口袋名單'}"><i class="fa-${vm.wantToEat ? 'solid' : 'regular'} fa-heart"></i></button>
-                <div class="absolute top-12 right-2.5 z-10 flex flex-col items-end gap-1">${verifiedBadgeHtml}${foodTruckBadgeHtml}</div>
+                <button type="button" aria-pressed="${vm.wantToEat}" aria-label="${vm.wantToEat ? '取消收藏' : '收藏'} ${escapeHtml(vm.name)}" onclick="event.stopPropagation(); window.toggleUserPlaceState ? window.toggleUserPlaceState('${vm.id}', 'wantToEat', '${vm.safeName}') : null;" class="absolute top-2.5 right-2.5 z-20 w-11 h-11 min-w-11 min-h-11 rounded-full ${vm.wantToEat ? 'bg-rose-500 text-white' : 'bg-white/92 text-gray-600'} shadow-md flex items-center justify-center text-sm transition active:scale-90" title="${vm.wantToEat ? '取消收藏' : '收藏到口袋名單'}"><i class="fa-${vm.wantToEat ? 'solid' : 'regular'} fa-heart"></i></button>
+                <div class="absolute top-14 right-2.5 z-10 flex flex-col items-end gap-1">${verifiedBadgeHtml}${foodTruckBadgeHtml}</div>
             <div class="absolute bottom-2 left-3 right-3 flex items-end justify-between gap-1 z-10">
                     <h3 title="${escapeHtml(vm.name)}" class="text-sm sm:text-base font-black text-white drop-shadow-md line-clamp-2 leading-snug tracking-tight">${escapeHtml(vm.name)}</h3>
                 </div>
@@ -241,14 +241,14 @@
                     ${recBadgeHtml}
                 </div>
                 <div class="mt-2.5 pt-2 border-t border-gray-50 flex items-center justify-between gap-1.5 flex-wrap min-w-0">
-                    <div class="flex items-center gap-1.5 min-w-0">
+                    <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                         <span class="text-[11px] font-bold text-orange-600 group-hover:text-orange-700 flex items-center gap-1 transition shrink-0">
                             查看詳情 <i class="fa-solid fa-chevron-right text-[9px] transition-transform group-hover:translate-x-0.5"></i>
                         </span>
                         <a href="${getGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="h-7 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-black inline-flex items-center gap-1 whitespace-nowrap shrink-0" title="在 Google Maps 查看"><span>G</span><span>地圖</span></a><a href="${getGoogleDirectionsUrl(place)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="h-7 px-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[10px] font-black inline-flex items-center gap-1 whitespace-nowrap shrink-0" title="用 Google Maps 導航" aria-label="用 Google Maps 導航到 ${escapeHtml(place?.name || '這家餐廳')}（開啟新分頁）"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span>導航</span></a>
                         ${vm.ctaInfo && !vm.ctaInfo.disabled ? `
-                        <button type="button" onclick="event.stopPropagation(); if (window.openContributeModal) { window.openContributeModal({ name: '${vm.safeName}', jiaPlaceId: '${vm.id}' }, '${vm.ctaInfo.field}'); }" class="contribution-context-cta h-6 px-2 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 text-[10px] font-black flex items-center gap-1 transition shadow-2xs truncate max-w-[130px]" title="${escapeHtml(vm.ctaInfo.tooltip || vm.ctaInfo.label)}">
-                            <i class="fa-solid ${escapeHtml(vm.ctaInfo.icon)} text-amber-600 text-[9px]"></i><span class="truncate">${escapeHtml(vm.ctaInfo.label)}</span>
+                        <button type="button" onclick="event.stopPropagation(); if (window.openContributeModal) { window.openContributeModal({ name: '${vm.safeName}', jiaPlaceId: '${vm.id}' }, '${vm.ctaInfo.field}'); }" class="contribution-context-cta h-7 min-h-7 px-2 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 text-[10px] font-black inline-flex items-center gap-1 transition shadow-2xs whitespace-nowrap shrink-0" aria-label="${escapeHtml(vm.ctaInfo.label)}" title="${escapeHtml(vm.ctaInfo.tooltip || vm.ctaInfo.label)}">
+                            <i class="fa-solid ${escapeHtml(vm.ctaInfo.icon)} text-amber-600 text-[9px] shrink-0"></i><span class="whitespace-nowrap">${escapeHtml(vm.ctaInfo.label)}</span>
                         </button>
                         ` : (vm.ctaInfo && vm.ctaInfo.state === 'USER_PENDING' ? `
                         <span class="h-6 px-2 rounded-md bg-blue-50 text-blue-700 border border-blue-200/60 text-[9px] font-bold inline-flex items-center gap-1 shadow-2xs" title="${escapeHtml(vm.ctaInfo.tooltip)}">
@@ -280,7 +280,7 @@
             <div class="relative h-40 sm:h-auto sm:w-48 shrink-0 overflow-hidden bg-gray-100">
                 <img src="${vm.photoUrl}" onerror="this.onerror=null; this.src=window.getFallbackImage ? window.getFallbackImage('${vm.safeName}') : './assets/place-placeholder.svg';" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                 ${vm.distanceFormatted ? `<div class="absolute top-2.5 left-2.5 bg-black/70 backdrop-blur-xs text-white text-[10px] px-2.5 py-0.5 rounded-full font-black shadow-sm"><i class="fa-solid fa-location-arrow mr-1 text-orange-400"></i>${vm.distanceFormatted}</div>` : ''}
-                ${vm.isPlaceholder ? `<span class="absolute top-2.5 right-2.5 bg-black/40 text-white/80 text-[9px] font-medium px-1.5 py-0.5 rounded">示意圖</span>` : ''}
+                ${vm.isPlaceholder ? `<span class="absolute bottom-2.5 left-2.5 bg-black/40 text-white/80 text-[9px] font-medium px-1.5 py-0.5 rounded">示意圖</span>` : ''}
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between min-w-0 bg-white">
                 <div>

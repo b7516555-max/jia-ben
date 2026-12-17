@@ -42,8 +42,8 @@ assert.ok(html.includes('isVerified: true'), 'Approval writes verified status');
 assert.ok(html.includes('detail-owner-announcement'), 'Detail view supports owner announcements');
 assert.ok(html.includes('detail-truck-nav'), 'Detail view supports truck navigation');
 assert.ok(html.includes('JiaLocation?.request'), 'Truck update uses the shared GPS location service');
-assert.strictEqual((sw.match(/together-eat-shell-v154/g) || []).length, 1, 'Service Worker cache is v154');
-assert.ok(appVersion.includes("JIA_BEN_VERSION = 'v154'"), 'App version config is v154');
+assert.strictEqual((sw.match(/together-eat-shell-v155/g) || []).length, 1, 'Service Worker cache is v155');
+assert.ok(appVersion.includes("JIA_BEN_VERSION = 'v155'"), 'App version config is v155');
 assert.ok(robots.includes('Sitemap: https://b7516555-max.github.io/jia-ben/sitemap.xml'), 'robots.txt points to sitemap');
 assert.ok(sitemap.includes('<loc>https://b7516555-max.github.io/jia-ben/</loc>'), 'sitemap contains the site URL');
 

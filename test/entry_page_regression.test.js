@@ -14,9 +14,9 @@ assert.ok(uiShell.includes('if (!mainApp) return false;'), 'Entry action is guar
 assert.ok(uiShell.includes('if (!modal) return;'), 'Release note close action is null-safe');
 assert.ok(html.includes('window.__JIA_PENDING_RELEASE_NOTES = true;'), 'First-run release notes are deferred from the welcome overlay');
 assert.ok(uiShell.includes('if (root.__JIA_PENDING_RELEASE_NOTES)'), 'Deferred release notes open after entering the app');
-assert.ok(html.includes('appVersion.js?v=154') && html.includes('releaseNotes.js?v=154'), 'HTML loads the v154 configuration files');
-assert.ok(appVersion.includes("JIA_BEN_VERSION = 'v154'"), 'App version is v154');
-assert.ok(releaseNotes.includes('v154'), 'Release notes include v154');
-assert.ok(sw.includes('together-eat-shell-v154') && sw.includes('appVersion.js?v=154') && sw.includes('releaseNotes.js?v=154'), 'Service Worker is v154');
+assert.ok(html.includes('appVersion.js?v=155') && html.includes('releaseNotes.js?v=155'), 'HTML loads the v155 configuration files');
+assert.ok(appVersion.includes("JIA_BEN_VERSION = 'v155'"), 'App version is v155');
+assert.ok(releaseNotes.includes('v155'), 'Release notes include v155');
+assert.ok(sw.includes('together-eat-shell-v155') && sw.includes('appVersion.js?v=155') && sw.includes('releaseNotes.js?v=155'), 'Service Worker is v155');
 console.log('✅ Entry page immediate-response regression contract passed');
 
