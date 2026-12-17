@@ -139,7 +139,7 @@
 
         // Check each field candidate in strict priority
         const candidates = [
-            { field: 'openingHours', checkComplete: () => isHoursComplete(place.openingHours), missingLabel: '回報營業時間', conflictLabel: '回報最新營業時間', icon: 'fa-clock' },
+            { field: 'openingHours', checkComplete: () => isHoursComplete(place.openingHours), missingLabel: '回報營業時間', conflictLabel: '回報營業時間', icon: 'fa-clock' },
             { field: 'address', checkComplete: () => isAddressComplete(place.address || place.formatted_address), missingLabel: '補詳細地址', conflictLabel: '回報最新地址', icon: 'fa-location-dot' },
             { field: 'phone', checkComplete: () => isPhoneComplete(place.phone), missingLabel: '補上店家電話', conflictLabel: '回報最新電話', icon: 'fa-phone' },
             {

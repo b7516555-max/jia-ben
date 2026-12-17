@@ -1,5 +1,5 @@
 // Keep this value synchronized with src/config/appVersion.js when releasing a new version.
-const CACHE_NAME = 'together-eat-shell-v156';
+const CACHE_NAME = 'together-eat-shell-v157';
 const APP_SHELL = [
   './', 
   './index.html', 
@@ -39,7 +39,7 @@ const APP_SHELL = [
   './src/services/placeIntelligence.js?v=60',
   './src/services/smartSearch.js?v=2',
   './src/services/smartWheel.js?v=2',
-  './src/components/restaurantCard.js?v=156',
+  './src/components/restaurantCard.js?v=157',
   './src/services/interactiveMap.js?v=137',
   './src/services/jiaLionAssistant.js?v=135',
   './src/services/foodieEnhancements.js?v=145',
@@ -47,10 +47,10 @@ const APP_SHELL = [
   './src/services/polishEnhancements.js?v=1',
   './src/utils/supportCard.js?v=143',
   './src/core/uiShell.js?v=143',
-  './src/config/appVersion.js?v=156',
+  './src/config/appVersion.js?v=157',
   './src/config/localPlaceEnrichment.js?v=126',
-  './src/config/authConfig.js?v=156',
-  './src/config/releaseNotes.js?v=156',
+  './src/config/authConfig.js?v=157',
+  './src/config/releaseNotes.js?v=157',
   './src/services/freeImageSearch.js?v=1',
   './assets/place-placeholder.svg',
   './assets/food/lu_rou_fan.jpg',

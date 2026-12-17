@@ -1,6 +1,15 @@
 (function (root) {
     'use strict';
     root.JIA_BEN_RELEASE_NOTES = Object.freeze({
+        v157: {
+            date: '2026-12-17',
+            title: '🧭 首頁版面與定位修復',
+            highlights: [
+                '關於呷奔與常見問題移到探索頁最底部，首頁不再被擠壓截斷。',
+                '附近好店不再卡在空白骨架屏，定位狀態提示更清楚。',
+                '修復缺字圖示，愛心收藏按鈕對比補強。'
+            ]
+        },
         v156: {
             date: '2026-12-17',
             title: '🔎 搜尋與 AI 收錄友善化',

@@ -20,4 +20,3 @@
 
 ## 創辦人其他作品
 
-- 紅色滲透資訊網｜台灣安全與中國影響力觀測平台：https://b7516555-max.github.io/cross-strait-news-risk/
