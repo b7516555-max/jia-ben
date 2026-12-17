@@ -18,14 +18,14 @@ api.rememberSearch('高雄 燒肉', fakeStorage);
 assert.deepStrictEqual(api.readRecent(fakeStorage), ['高雄 燒肉']);
 api.clearRecentSearches(fakeStorage);
 assert.deepStrictEqual(api.readRecent(fakeStorage), []);
-const notification = api.buildNotifications({ releaseVersion: 'v155', storage: fakeStorage, now: Date.now() });
+const notification = api.buildNotifications({ releaseVersion: 'v156', storage: fakeStorage, now: Date.now() });
 assert.strictEqual(notification.unreadCount, 1);
 api.markNotificationsRead(fakeStorage, Date.now() + 1);
-assert.strictEqual(api.buildNotifications({ releaseVersion: 'v155', storage: fakeStorage, now: Date.now() }).unreadCount, 0);
+assert.strictEqual(api.buildNotifications({ releaseVersion: 'v156', storage: fakeStorage, now: Date.now() }).unreadCount, 0);
 assert.ok(html.includes('foodieEnhancements.js?v=145') && html.includes('notification-bell') && html.includes('detail-share-card-btn'));
 assert.ok(html.includes('explore-search-suggestions') && html.includes('explore-sort') && html.includes('現在營業中'));
-assert.ok(sw.includes('together-eat-shell-v155') && sw.includes('foodieEnhancements.js?v=145'));
-assert.ok(version.includes("JIA_BEN_VERSION = 'v155'"));
+assert.ok(sw.includes('together-eat-shell-v156') && sw.includes('foodieEnhancements.js?v=145'));
+assert.ok(version.includes("JIA_BEN_VERSION = 'v156'"));
 assert.ok(!html.includes('MutationObserver') && !html.includes('setInterval(updateAvoidance'));
 console.log('foodie_enhancements.test.js passed');
 

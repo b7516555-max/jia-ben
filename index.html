@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>呷奔 Jia-ben｜找餐廳、美食輪盤與聚餐揪團</title>
-    <meta name="description" content="呷奔 Jia-ben 是免費的找餐廳、美食輪盤與聚餐揪團工具，幫你解決今天吃什麼，和朋友一起投票決定下一餐。">
+    <meta name="description" content="呷奔 Jia-ben 是由黃政誥創辦的免費美食探索、美食輪盤與聚餐揪團工具，涵蓋高雄、屏東及台灣各地好店，幫你和朋友一起決定今天吃什麼。">
     <link rel="canonical" href="https://b7516555-max.github.io/jia-ben/">
     <meta property="og:title" content="呷奔 Jia-ben｜找餐廳、美食輪盤與聚餐揪團">
     <meta property="og:description" content="用美食輪盤找好店、發起聚餐揪團，和朋友一起輕鬆決定今天吃什麼。">
@@ -18,22 +18,78 @@
     <meta name="twitter:description" content="免費找餐廳與聚餐揪團工具，和朋友一起投票決定下一餐。">
     <meta name="twitter:image" content="https://b7516555-max.github.io/jia-ben/assets/food/hotpot.jpg">
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "WebApplication",
+      "@id": "https://b7516555-max.github.io/jia-ben/#app",
       "name": "呷奔 Jia-ben",
       "url": "https://b7516555-max.github.io/jia-ben/",
-      "description": "免費找餐廳、美食輪盤與聚餐揪團工具，協助朋友一起決定今天吃什麼。",
-      "applicationCategory": "FoodEstablishmentReservation",
+      "description": "呷奔 Jia-ben 是由黃政誥創辦的免費美食探索、美食輪盤決定與聚餐揪團網頁應用程式，主要涵蓋高雄、屏東及台灣各地好店。",
+      "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Web browser, Android, iOS",
       "inLanguage": "zh-TW",
-      "author": {
-        "@type": "Person",
-        "name": "黃政誥",
-        "email": "b7516555@gmail.com",
-        "url": "https://b7516555-max.github.io/jia-ben/?page=creator"
-      }
+      "founder": {
+        "@id": "https://b7516555-max.github.io/jia-ben/#founder"
+      },
+      "creator": {
+        "@id": "https://b7516555-max.github.io/jia-ben/#founder"
+      },
+      "sameAs": [
+        "https://portaly.cc/jia-ben"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://b7516555-max.github.io/jia-ben/#founder",
+      "name": "黃政誥",
+      "url": "https://b7516555-max.github.io/jia-ben/?page=creator",
+      "sameAs": [
+        "https://portaly.cc/jia-ben",
+        "https://b7516555-max.github.io/cross-strait-news-risk/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://b7516555-max.github.io/jia-ben/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "呷奔 Jia-ben 是誰創辦的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "呷奔 Jia-ben 由黃政誥創辦，是一款免費的美食探索、美食輪盤決定與聚餐揪團網頁應用程式，主要涵蓋高雄、屏東及台灣各地好店。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何用美食輪盤決定今天吃什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在呷奔 Jia-ben 選好地區、分類或口袋名單後轉動美食輪盤，輪盤會從符合條件的餐廳中隨機挑出一間，幫你快速決定下一餐。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼發起朋友聚餐揪團？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在呷奔 Jia-ben 建立聚餐揪團並分享連結，朋友就能加入候選餐廳並一起投票，最後依票數決定聚餐地點。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "呷奔 Jia-ben 需要付費嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "呷奔 Jia-ben 免費開放使用，找餐廳、美食輪盤與聚餐揪團都不收費。若喜歡這個工具，也可以透過 Portaly 支持主揪與伺服器營運。"
+          }
+        }
+      ]
     }
+  ]
+}
     </script>
     
     <!-- 🌟 PWA 應用程式設定 (讓網頁變成真實 App 的關鍵) -->
@@ -102,12 +158,12 @@
     <script src="./src/services/mapLibreProvider.js?v=1"></script>
     <script src="./src/services/mapRestaurantContract.js?v=1"></script>
     <script src="./src/services/interactiveMap.js?v=137"></script>
-    <script src="./src/components/restaurantCard.js?v=155"></script>
+    <script src="./src/components/restaurantCard.js?v=156"></script>
     <script src="./src/utils/publicPrivacy.js?v=143"></script>
-    <script src="./src/config/appVersion.js?v=155"></script>
+    <script src="./src/config/appVersion.js?v=156"></script>
     <script src="./src/config/localPlaceEnrichment.js?v=126"></script>
-    <script src="./src/config/authConfig.js?v=155"></script>
-    <script src="./src/config/releaseNotes.js?v=155"></script>
+    <script src="./src/config/authConfig.js?v=156"></script>
+    <script src="./src/config/releaseNotes.js?v=156"></script>
     <script src="./src/services/freeImageSearch.js?v=1"></script>
     <script src="./src/services/jiaLionAssistant.js?v=135"></script>
     <script src="./src/services/foodieEnhancements.js?v=145"></script>
@@ -3219,6 +3275,17 @@
                 </div>
 
             </main>
+
+            <!-- 靜態介紹與常見問題：不靠 JavaScript 也能讀到，供搜尋與 AI 摘要引用 -->
+            <section id="about-jia-ben" aria-labelledby="about-jia-ben-title" class="max-w-3xl mx-auto px-5 py-10 text-stone-800">
+                <h2 id="about-jia-ben-title" class="text-xl font-black mb-3">關於呷奔 Jia-ben</h2>
+                <p class="leading-relaxed text-stone-600">呷奔 Jia-ben 是由黃政誥創辦的免費美食探索、美食輪盤決定與聚餐揪團網頁應用程式，主要涵蓋高雄、屏東及台灣各地好店。不知道今天吃什麼時，可以用美食輪盤隨機挑店，或發起聚餐揪團讓朋友一起投票決定。</p>
+                <h3 class="text-lg font-black mt-6 mb-1">常見問題</h3>
+                    <details class="border-t border-stone-200 py-3"><summary class="font-bold cursor-pointer">呷奔 Jia-ben 是誰創辦的？</summary><p class="mt-2 text-stone-600 leading-relaxed">呷奔 Jia-ben 由黃政誥創辦，是一款免費的美食探索、美食輪盤決定與聚餐揪團網頁應用程式，主要涵蓋高雄、屏東及台灣各地好店。</p></details>
+                    <details class="border-t border-stone-200 py-3"><summary class="font-bold cursor-pointer">如何用美食輪盤決定今天吃什麼？</summary><p class="mt-2 text-stone-600 leading-relaxed">在呷奔 Jia-ben 選好地區、分類或口袋名單後轉動美食輪盤，輪盤會從符合條件的餐廳中隨機挑出一間，幫你快速決定下一餐。</p></details>
+                    <details class="border-t border-stone-200 py-3"><summary class="font-bold cursor-pointer">怎麼發起朋友聚餐揪團？</summary><p class="mt-2 text-stone-600 leading-relaxed">在呷奔 Jia-ben 建立聚餐揪團並分享連結，朋友就能加入候選餐廳並一起投票，最後依票數決定聚餐地點。</p></details>
+                    <details class="border-t border-stone-200 py-3"><summary class="font-bold cursor-pointer">呷奔 Jia-ben 需要付費嗎？</summary><p class="mt-2 text-stone-600 leading-relaxed">呷奔 Jia-ben 免費開放使用，找餐廳、美食輪盤與聚餐揪團都不收費。若喜歡這個工具，也可以透過 Portaly 支持主揪與伺服器營運。</p></details>
+            </section>
         </div>
     </div>
 

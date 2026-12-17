@@ -1,6 +1,14 @@
 (function (root) {
     'use strict';
     root.JIA_BEN_RELEASE_NOTES = Object.freeze({
+        v156: {
+            date: '2026-12-17',
+            title: '🔎 搜尋與 AI 收錄友善化',
+            highlights: [
+                '首頁補上不靠 JavaScript 也能讀到的靜態介紹與常見問題，清楚說明呷奔由黃政誥創辦。',
+                '結構化資料補齊創辦人實體與 FAQ，讓搜尋引擎與 AI 摘要能正確引用平台資訊。'
+            ]
+        },
         v155: {
             date: '2026-12-17',
             title: '🃏 餐廳卡片遮擋修復',
